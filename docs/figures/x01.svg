@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="460" viewBox="0 0 1200 460" role="img" font-family="Arial, sans-serif">
+<title>X01 · Reconstructed and published simulated efficiencies by transport layer</title>
+<rect width="1200" height="460" rx="22" fill="#f6f8f9"/>
+<text x="44" y="50" font-size="29" fill="#15243a" font-weight="700" text-anchor="start">X01   /   Conversion efficiency (%)</text>
+<text x="44" y="83" font-size="20" fill="#536780" font-weight="400" text-anchor="start">CsSnCl₃   ·   300 K   ·   Six transport layers   ·   Simulated values</text>
+<circle cx="696" cy="44" r="7" fill="#de531b"/>
+<text x="711" y="50" font-size="18" fill="#15243a" font-weight="700" text-anchor="start">SolarX-1D</text>
+<rect x="856" y="38" width="12" height="12" fill="#107676"/>
+<text x="877" y="50" font-size="18" fill="#15243a" font-weight="700" text-anchor="start">SCAPS</text>
+<path d="M1007 36l8 14h-16Z" fill="#15243a" stroke="#15243a" stroke-width="1"/>
+<text x="1022" y="50" font-size="18" fill="#15243a" font-weight="700" text-anchor="start">wxAMPS</text>
+<path d="M175 123V396" fill="none" stroke="#dce4ea" stroke-width="1"/>
+<text x="175" y="117" font-size="17" fill="#536780" font-weight="400" text-anchor="middle">12</text>
+<path d="M261 123V396" fill="none" stroke="#dce4ea" stroke-width="1"/>
+<text x="261" y="117" font-size="17" fill="#536780" font-weight="400" text-anchor="middle">13</text>
+<path d="M347 123V396" fill="none" stroke="#dce4ea" stroke-width="1"/>
+<text x="347" y="117" font-size="17" fill="#536780" font-weight="400" text-anchor="middle">14</text>
+<path d="M433 123V396" fill="none" stroke="#dce4ea" stroke-width="1"/>
+<text x="433" y="117" font-size="17" fill="#536780" font-weight="400" text-anchor="middle">15</text>
+<path d="M519 123V396" fill="none" stroke="#dce4ea" stroke-width="1"/>
+<text x="519" y="117" font-size="17" fill="#536780" font-weight="400" text-anchor="middle">16</text>
+<path d="M605 123V396" fill="none" stroke="#dce4ea" stroke-width="1"/>
+<text x="605" y="117" font-size="17" fill="#536780" font-weight="400" text-anchor="middle">17</text>
+<path d="M691 123V396" fill="none" stroke="#dce4ea" stroke-width="1"/>
+<text x="691" y="117" font-size="17" fill="#536780" font-weight="400" text-anchor="middle">18</text>
+<path d="M777 123V396" fill="none" stroke="#dce4ea" stroke-width="1"/>
+<text x="777" y="117" font-size="17" fill="#536780" font-weight="400" text-anchor="middle">19</text>
+<path d="M863 123V396" fill="none" stroke="#dce4ea" stroke-width="1"/>
+<text x="863" y="117" font-size="17" fill="#536780" font-weight="400" text-anchor="middle">20</text>
+<path d="M949 123V396" fill="none" stroke="#dce4ea" stroke-width="1"/>
+<text x="949" y="117" font-size="17" fill="#536780" font-weight="400" text-anchor="middle">21</text>
+<path d="M1035 123V396" fill="none" stroke="#dce4ea" stroke-width="1"/>
+<text x="1035" y="117" font-size="17" fill="#536780" font-weight="400" text-anchor="middle">22</text>
+<path d="M1121 123V396" fill="none" stroke="#dce4ea" stroke-width="1"/>
+<text x="1121" y="117" font-size="17" fill="#536780" font-weight="400" text-anchor="middle">23</text>
+<text x="45" y="156" font-size="20" fill="#15243a" font-weight="600" text-anchor="start">PCBM</text>
+<path d="M175 150H1121" fill="none" stroke="#dce4ea" stroke-width="1"/>
+<circle cx="964.96" cy="150" r="7" fill="#de531b"/>
+<rect x="897.42" y="134" width="12" height="12" fill="#107676"/>
+<path d="M305.72 152l8 14h-16Z" fill="#15243a" stroke="#15243a" stroke-width="1"/>
+<text x="45" y="201" font-size="20" fill="#15243a" font-weight="600" text-anchor="start">TiO2</text>
+<path d="M175 195H1121" fill="none" stroke="#dce4ea" stroke-width="1"/>
+<circle cx="971.34" cy="195" r="7" fill="#de531b"/>
+<rect x="1007.5" y="179" width="12" height="12" fill="#107676"/>
+<path d="M663.48 197l8 14h-16Z" fill="#15243a" stroke="#15243a" stroke-width="1"/>
+<text x="45" y="246" font-size="20" fill="#15243a" font-weight="600" text-anchor="start">ZnO</text>
+<path d="M175 240H1121" fill="none" stroke="#dce4ea" stroke-width="1"/>
+<circle cx="978.51" cy="240" r="7" fill="#de531b"/>
+<rect x="1004.92" y="224" width="12" height="12" fill="#107676"/>
+<path d="M558.56 242l8 14h-16Z" fill="#15243a" stroke="#15243a" stroke-width="1"/>
+<text x="45" y="291" font-size="20" fill="#15243a" font-weight="600" text-anchor="start">C60</text>
+<path d="M175 285H1121" fill="none" stroke="#dce4ea" stroke-width="1"/>
+<circle cx="970.42" cy="285" r="7" fill="#de531b"/>
+<rect x="699.62" y="269" width="12" height="12" fill="#107676"/>
+<path d="M333.24 287l8 14h-16Z" fill="#15243a" stroke="#15243a" stroke-width="1"/>
+<text x="45" y="336" font-size="20" fill="#15243a" font-weight="600" text-anchor="start">IGZO</text>
+<path d="M175 330H1121" fill="none" stroke="#dce4ea" stroke-width="1"/>
+<circle cx="953.51" cy="330" r="7" fill="#de531b"/>
+<rect x="949.02" y="314" width="12" height="12" fill="#107676"/>
+<path d="M645.42 332l8 14h-16Z" fill="#15243a" stroke="#15243a" stroke-width="1"/>
+<text x="45" y="381" font-size="20" fill="#15243a" font-weight="600" text-anchor="start">WS2</text>
+<path d="M175 375H1121" fill="none" stroke="#dce4ea" stroke-width="1"/>
+<circle cx="983.18" cy="375" r="7" fill="#de531b"/>
+<rect x="970.52" y="359" width="12" height="12" fill="#107676"/>
+<path d="M616.18 377l8 14h-16Z" fill="#15243a" stroke="#15243a" stroke-width="1"/>
+<text x="44" y="433" font-size="17" fill="#536780" font-weight="400" text-anchor="start">Published points adapted from M. K. Hossain et al. (2023), Table 6   ·   CC BY 4.0   ·   DOI 10.1038/s41598-023-28506-2</text>
+</svg>

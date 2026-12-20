@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="615" viewBox="0 0 1200 615" role="img" font-family="Arial, sans-serif">
+<title>Efficiency sensitivity · maximum one-factor movements in percentage points</title>
+<rect width="1200" height="615" rx="22" fill="#ffffff"/>
+<text x="42" y="55" font-size="32" fill="#15243a" font-weight="700" text-anchor="start">What moves simulated efficiency?</text>
+<text x="42" y="89" font-size="20" fill="#536780" font-weight="400" text-anchor="start">Absolute change from baseline  ·  percentage points  ·  one factor at a time</text>
+<text x="945" y="138" font-size="17" fill="#536780" font-weight="400" text-anchor="end">Median</text>
+<text x="1050" y="138" font-size="17" fill="#536780" font-weight="400" text-anchor="end">Max</text>
+<text x="1145" y="138" font-size="17" fill="#536780" font-weight="400" text-anchor="end">n</text>
+<path d="M265 151V549" fill="none" stroke="#dbe5ec" stroke-width="1"/>
+<text x="265" y="138" font-size="16" fill="#536780" font-weight="400" text-anchor="middle">0</text>
+<path d="M393 151V549" fill="none" stroke="#dbe5ec" stroke-width="1"/>
+<text x="393" y="138" font-size="16" fill="#536780" font-weight="400" text-anchor="middle">2</text>
+<path d="M521 151V549" fill="none" stroke="#dbe5ec" stroke-width="1"/>
+<text x="521" y="138" font-size="16" fill="#536780" font-weight="400" text-anchor="middle">4</text>
+<path d="M649 151V549" fill="none" stroke="#dbe5ec" stroke-width="1"/>
+<text x="649" y="138" font-size="16" fill="#536780" font-weight="400" text-anchor="middle">6</text>
+<path d="M777 151V549" fill="none" stroke="#dbe5ec" stroke-width="1"/>
+<text x="777" y="138" font-size="16" fill="#536780" font-weight="400" text-anchor="middle">8</text>
+<text x="42" y="176" font-size="18" fill="#15243a" font-weight="400" text-anchor="start">Mesh ×2</text>
+<rect x="265" y="164" width="73.678" height="12" rx="5" fill="#b75422" fill-opacity=".22"/>
+<circle cx="265.024" cy="170" r="6" fill="#b75422"/>
+<text x="945" y="176" font-size="18" fill="#b75422" font-weight="700" text-anchor="end">&lt;0.001</text>
+<text x="1050" y="176" font-size="18" fill="#15243a" font-weight="400" text-anchor="end">1.151</text>
+<text x="1145" y="176" font-size="18" fill="#536780" font-weight="400" text-anchor="end">47</text>
+<text x="42" y="215" font-size="18" fill="#15243a" font-weight="400" text-anchor="start">Mesh ×4</text>
+<rect x="265" y="203" width="93.588" height="12" rx="5" fill="#b75422" fill-opacity=".22"/>
+<circle cx="265.034" cy="209" r="6" fill="#b75422"/>
+<text x="945" y="215" font-size="18" fill="#b75422" font-weight="700" text-anchor="end">0.001</text>
+<text x="1050" y="215" font-size="18" fill="#15243a" font-weight="400" text-anchor="end">1.462</text>
+<text x="1145" y="215" font-size="18" fill="#536780" font-weight="400" text-anchor="end">47</text>
+<text x="42" y="254" font-size="18" fill="#15243a" font-weight="400" text-anchor="start">Tolerance ÷10</text>
+<rect x="265" y="242" width="0.000" height="12" rx="5" fill="#b75422" fill-opacity=".22"/>
+<circle cx="265.000" cy="248" r="6" fill="#b75422"/>
+<text x="945" y="254" font-size="18" fill="#b75422" font-weight="700" text-anchor="end">&lt;0.001</text>
+<text x="1050" y="254" font-size="18" fill="#15243a" font-weight="400" text-anchor="end">&lt;0.001</text>
+<text x="1145" y="254" font-size="18" fill="#536780" font-weight="400" text-anchor="end">47</text>
+<text x="42" y="293" font-size="18" fill="#15243a" font-weight="400" text-anchor="start">Voltage step ÷2</text>
+<rect x="265" y="281" width="0.549" height="12" rx="5" fill="#b75422" fill-opacity=".22"/>
+<circle cx="265.000" cy="287" r="6" fill="#b75422"/>
+<text x="945" y="293" font-size="18" fill="#b75422" font-weight="700" text-anchor="end">&lt;0.001</text>
+<text x="1050" y="293" font-size="18" fill="#15243a" font-weight="400" text-anchor="end">0.009</text>
+<text x="1145" y="293" font-size="18" fill="#536780" font-weight="400" text-anchor="end">47</text>
+<text x="42" y="332" font-size="18" fill="#15243a" font-weight="400" text-anchor="start">Optical bin ÷2</text>
+<rect x="265" y="320" width="6.916" height="12" rx="5" fill="#b75422" fill-opacity=".22"/>
+<circle cx="265.805" cy="326" r="6" fill="#b75422"/>
+<text x="945" y="332" font-size="18" fill="#b75422" font-weight="700" text-anchor="end">0.013</text>
+<text x="1050" y="332" font-size="18" fill="#15243a" font-weight="400" text-anchor="end">0.108</text>
+<text x="1145" y="332" font-size="18" fill="#536780" font-weight="400" text-anchor="end">47</text>
+<text x="42" y="381" font-size="18" fill="#15243a" font-weight="400" text-anchor="start">Absorption</text>
+<rect x="265" y="369" width="308.896" height="12" rx="5" fill="#167879" fill-opacity=".22"/>
+<circle cx="385.340" cy="375" r="6" fill="#167879"/>
+<text x="945" y="381" font-size="18" fill="#167879" font-weight="700" text-anchor="end">1.880</text>
+<text x="1050" y="381" font-size="18" fill="#15243a" font-weight="400" text-anchor="end">4.827</text>
+<text x="1145" y="381" font-size="18" fill="#536780" font-weight="400" text-anchor="end">47</text>
+<text x="42" y="420" font-size="18" fill="#15243a" font-weight="400" text-anchor="start">Front loss</text>
+<rect x="265" y="408" width="572.064" height="12" rx="5" fill="#167879" fill-opacity=".22"/>
+<circle cx="308.628" cy="414" r="6" fill="#167879"/>
+<text x="945" y="420" font-size="18" fill="#167879" font-weight="700" text-anchor="end">0.682</text>
+<text x="1050" y="420" font-size="18" fill="#15243a" font-weight="400" text-anchor="end">8.938</text>
+<text x="1145" y="420" font-size="18" fill="#536780" font-weight="400" text-anchor="end">47</text>
+<text x="42" y="459" font-size="18" fill="#15243a" font-weight="400" text-anchor="start">SRH lifetime</text>
+<rect x="265" y="447" width="350.913" height="12" rx="5" fill="#167879" fill-opacity=".22"/>
+<circle cx="500.330" cy="453" r="6" fill="#167879"/>
+<text x="945" y="459" font-size="18" fill="#167879" font-weight="700" text-anchor="end">3.677</text>
+<text x="1050" y="459" font-size="18" fill="#15243a" font-weight="400" text-anchor="end">5.483</text>
+<text x="1145" y="459" font-size="18" fill="#536780" font-weight="400" text-anchor="end">34</text>
+<text x="42" y="498" font-size="18" fill="#15243a" font-weight="400" text-anchor="start">Series resistance</text>
+<rect x="265" y="486" width="208.668" height="12" rx="5" fill="#167879" fill-opacity=".22"/>
+<circle cx="444.257" cy="492" r="6" fill="#167879"/>
+<text x="945" y="498" font-size="18" fill="#167879" font-weight="700" text-anchor="end">2.801</text>
+<text x="1050" y="498" font-size="18" fill="#15243a" font-weight="400" text-anchor="end">3.260</text>
+<text x="1145" y="498" font-size="18" fill="#536780" font-weight="400" text-anchor="end">8</text>
+<text x="42" y="537" font-size="18" fill="#15243a" font-weight="400" text-anchor="start">Shunt resistance</text>
+<rect x="265" y="525" width="80.296" height="12" rx="5" fill="#167879" fill-opacity=".22"/>
+<circle cx="310.165" cy="531" r="6" fill="#167879"/>
+<text x="945" y="537" font-size="18" fill="#167879" font-weight="700" text-anchor="end">0.706</text>
+<text x="1050" y="537" font-size="18" fill="#15243a" font-weight="400" text-anchor="end">1.255</text>
+<text x="1145" y="537" font-size="18" fill="#536780" font-weight="400" text-anchor="end">8</text>
+<path d="M42 350H1150" fill="none" stroke="#dbe5ec" stroke-width="1"/>
+<text x="42" y="587" font-size="18" fill="#536780" font-weight="400" text-anchor="start">Dots show medians. Bars reach the largest shift. Different rows cover different design subsets.</text>
+</svg>

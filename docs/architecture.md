@@ -1,6 +1,6 @@
 # SolarX-1D 技术架构提案
 
-状态为设计草案。本文描述技术边界，具体方程、离散和容差须另立科学规格。配套阅读 [路线图](roadmap.md) · [文件设计](device-format.md) · [基准协议](benchmark.md) · [论文清单](papers.md)。
+本页记录长期目标。当前研究构建已实现 Rust、Python、CLI、Tauri 和浏览器本机计算，浏览器通过回环服务调用 CLI，离线报告为独立 HTML。Wasm 和远程计算仍在规划中。实际功能见[中文手册](zh.md)，方程见 [DD-001](../specs/DD-001.md)。配套阅读 [路线图](roadmap.md) · [文件设计](device-format.md) · [基准协议](benchmark.md) · [论文清单](papers.md)。
 
 ## 产品决策
 
@@ -24,8 +24,9 @@ flowchart TB
     P[Python / Jupyter] --> B[PyO3]
     B --> R[作业与实验编排]
     W --> R
-    V[浏览器查看器] -->|可选小算例| M[Web Worker / Wasm]
-    M --> R
+    V[浏览器] -->|本机回环| C
+    V -.->|后续研究| M[Web Worker / Wasm]
+    M -.-> R
     R --> I[解析与校验]
     I --> F[不可变器件与运行计划]
     F --> O[光学生成]

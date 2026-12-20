@@ -1,0 +1,43 @@
+schema_version: 1
+name: Degenerate emitter
+source: EXT-001 synthetic device, monochromatic illumination
+temperature_k: 300
+spectrum:
+  - { wavelength_nm: 650, power_w_m2: 1000 }
+scan: { start_v: 0, end_v: 0.8, points: 41 }
+layers:
+  - id: Emitter
+    thickness_nm: 200
+    cells: 64
+    gap_ev: 1.12
+    affinity_ev: 4.05
+    epsilon_r: 11.7
+    nc_cm3: 1e19
+    nv_cm3: 1e19
+    mu_n_cm2_vs: 100
+    mu_p_cm2_vs: 50
+    doping_cm3: 2e19
+    srh: { tau_n_ns: 100, tau_p_ns: 100, offset_ev: 0 }
+    absorption_cm1: [20000]
+    auger_n_cm6_s: 2.8e-31
+    auger_p_cm6_s: 1e-31
+    material:
+      narrowing: { energy_ev: 0.006, reference_cm3: 1e17 }
+      mobility: { min_n_cm2_vs: 10, min_p_cm2_vs: 5, dopant_cm3: 1e17, injection_cm3: 1e17, gamma: 0.7, delta: 1 }
+      auger: { amplitude: 2, injection_cm3: 1e17, dopant_cm3: 1e18 }
+  - id: Base
+    thickness_nm: 800
+    cells: 64
+    gap_ev: 1.12
+    affinity_ev: 4.05
+    epsilon_r: 11.7
+    nc_cm3: 1e19
+    nv_cm3: 1e19
+    mu_n_cm2_vs: 100
+    mu_p_cm2_vs: 50
+    doping_cm3: -1e16
+    srh: { tau_n_ns: 100, tau_p_ns: 100, offset_ev: 0 }
+    absorption_cm1: [20000]
+physics:
+  fermi_dirac: true
+  adaptive: { passes: 2, threshold_kt: 1 }

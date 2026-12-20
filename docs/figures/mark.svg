@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img">
+  <title>SolarX-1D</title>
+  <rect width="512" height="512" rx="110" fill="#15243a"/>
+  <path d="M92 252a164 164 0 0 1 328 0Z" fill="#ff803e"/>
+  <path d="M92 276h328l-22 38H114Z" fill="#ffb64f"/>
+  <path d="M128 338h256l-22 38H150Z" fill="#ffe8b6"/>
+  <path d="M164 400h184l-13 22H177Z" fill="#fff8eb"/>
+</svg>
