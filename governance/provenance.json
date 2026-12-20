@@ -665,6 +665,19 @@
         "https://doi.org/10.1155/2023/3312619"
       ],
       "spec": "EXT-001"
+    },
+    {
+      "id": "OPT-001",
+      "kind": "spec",
+      "paths": [
+        "specs/OPT-001.md"
+      ],
+      "basis": "Independent normal incidence field derivation, effective WKB path and spectral/holdout tests. Codex-assisted draft pending independent review.",
+      "sources": [
+        "https://arxiv.org/abs/1603.02720",
+        "https://www.pveducation.org/pvcdrom/solar-cell-operation/quantum-efficiency",
+        "https://www.iue.tuwien.ac.at/pdf/ib_2003/CP2002_Gehring_4.pdf"
+      ]
     }
   ]
 }
