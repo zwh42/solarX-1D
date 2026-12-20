@@ -1,0 +1,177 @@
+{
+  "version": 1,
+  "records": [
+    {
+      "id": "GOV-001",
+      "kind": "governance",
+      "paths": [
+        "LICENSE"
+      ],
+      "basis": "Apache-2.0 license inherited unchanged from repository commit 60f98e3.",
+      "sources": [
+        "https://www.apache.org/licenses/LICENSE-2.0"
+      ]
+    },
+    {
+      "id": "GOV-002",
+      "kind": "governance",
+      "paths": [
+        "README.md",
+        "AGENTS.md",
+        "CONTRIBUTING.md",
+        "docs/pipeline.md",
+        "docs/risks.md",
+        "docs/verification.md",
+        ".github/pull_request_template.md"
+      ],
+      "basis": "Project-specific rules drafted with Codex from the owner's brief and the public references linked at point of use. Human review pending.",
+      "sources": [
+        "https://scaps.elis.ugent.be/",
+        "https://scaps.elis.ugent.be/SCAPS%20manual%20most%20recent.pdf#page=33",
+        "https://doi.org/10.1109/PVSC.2013.6744152",
+        "https://www.cac.gov.cn/2013-02/08/c_126468744.htm",
+        "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex%3A62010CJ0406",
+        "https://www.nlr.gov/disclaimer"
+      ]
+    },
+    {
+      "id": "GOV-003",
+      "kind": "governance",
+      "paths": [
+        ".gitignore",
+        ".gitattributes",
+        ".github/workflows/policy.yml",
+        "tools/check_policy.py",
+        "tests/test_policy.py"
+      ],
+      "basis": "Project-specific checks and synthetic tests drafted with Codex. Python standard library and Git. CI refers to actions/checkout by commit, no vendored code.",
+      "sources": [
+        "https://github.com/actions/checkout/tree/d23441a48e516b6c34aea4fa41551a30e30af803"
+      ]
+    },
+    {
+      "id": "DESIGN-001",
+      "kind": "governance",
+      "paths": [
+        "docs/architecture.md",
+        "docs/roadmap.md",
+        "docs/device-format.md"
+      ],
+      "basis": "Original architecture and planning proposals drafted with Codex from the owner's requirements. Illustrative values are synthetic. Design targets are distinct from the capabilities listed in the user guides.",
+      "sources": [
+        "https://pyo3.rs/main/parallelism",
+        "https://www.maturin.rs/",
+        "https://v2.tauri.app/concept/process-model/",
+        "https://v2.tauri.app/develop/sidecar/",
+        "https://www.electronjs.org/docs/latest/tutorial/process-model",
+        "https://doc.qt.io/qtforpython-6/",
+        "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API"
+      ]
+    },
+    {
+      "id": "DESIGN-002",
+      "kind": "governance",
+      "paths": [
+        "docs/benchmark.md",
+        "docs/papers.md"
+      ],
+      "basis": "Codex-assisted benchmark design and targeted literature scan. Per-paper links and reading scope in docs/papers.md. Summary statistics calculated from published Table 6, not SolarX results. No reference software, datasets or original device files included.",
+      "sources": [
+        "https://help.openalex.org/data/works/",
+        "https://www.crossref.org/",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9925818/#Tab6",
+        "https://doi.org/10.1016/j.solener.2020.05.041",
+        "https://doi.org/10.1063/1.4890844",
+        "https://doi.org/10.1016/j.spmi.2017.09.048"
+      ]
+    },
+    {
+      "id": "GOV-004",
+      "kind": "governance",
+      "paths": [
+        "docs/admission.md"
+      ],
+      "basis": "Local research build policy for owner-selected tools. No release approval.",
+      "sources": []
+    },
+    {
+      "id": "DD-001",
+      "kind": "spec",
+      "paths": [
+        "specs/DD-001.md"
+      ],
+      "basis": "Codex-assisted finite volume derivation from published transport equations, analytical tests and synthetic light. Scientific review pending.",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7047709/",
+        "https://doi.org/10.1109/T-ED.1969.16566",
+        "https://doi.org/10.1103/PhysRev.87.835",
+        "https://doi.org/10.1103/PhysRev.87.387"
+      ]
+    },
+    {
+      "id": "HJ-001",
+      "kind": "spec",
+      "paths": [
+        "specs/HJ-001.md"
+      ],
+      "basis": "Ideal interface balance tests derived with Codex. No third-party devices.",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7047709/"
+      ]
+    },
+    {
+      "id": "EQ-001",
+      "kind": "spec",
+      "paths": [
+        "specs/EQ-001.md"
+      ],
+      "basis": "Independent constant solution derived with Codex from the steady equations (1)-(5), using synthetic parameters. Review pending.",
+      "sources": [
+        "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=925626#page=2"
+      ]
+    },
+    {
+      "id": "PH-001",
+      "kind": "spec",
+      "paths": [
+        "specs/PH-001.md"
+      ],
+      "basis": "Codex-assisted independent photon budget, blackbody consistency and residual tests derived from cited physical principles. Pending review.",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6558638/",
+        "https://doi.org/10.1063/1.1736034",
+        "https://doi.org/10.1016/j.solener.2016.02.015"
+      ]
+    },
+    {
+      "id": "FP-001",
+      "kind": "spec",
+      "paths": [
+        "specs/FP-001.md"
+      ],
+      "basis": "Original high-conductivity synthetic failure analysis and precision contract. No reference application data.",
+      "sources": [
+        "https://www.tuhh.de/ti3/paper/rump/RuOgOi08.pdf#page=4"
+      ]
+    },
+    {
+      "id": "EXT-001",
+      "kind": "spec",
+      "paths": [
+        "specs/EXT-001.md"
+      ],
+      "basis": "Independent research specifications for optional boundary, material, optical, adaptive grid and time models. No reference program artifacts.",
+      "sources": [
+        "https://www.iue.tuwien.ac.at/phd/quay/node57.html",
+        "https://www.iue.tuwien.ac.at/phd/palankovski/node39.html",
+        "https://www.iue.tuwien.ac.at/phd/grasser/node37.html",
+        "https://refubium.fu-berlin.de/bitstream/handle/fub188/37941/Habil_Farrell.pdf",
+        "https://doi.org/10.1103/PhysRev.87.835",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7047709/",
+        "https://www.nlr.gov/grid/solar-resource/spectra-am1.5",
+        "https://doi.org/10.1007/s00028-025-01117-2",
+        "https://sesame.readthedocs.io/en/latest/physics/intro.html"
+      ]
+    }
+  ]
+}
