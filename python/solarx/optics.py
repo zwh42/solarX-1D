@@ -86,7 +86,10 @@ def illuminate(device, spectrum_file, absorbers, *, source):
     import json
     from . import loads
 
-    if set(absorbers) != {item["id"] for item in device["layers"]} or not source.strip():
+    if (
+        set(absorbers) != {item["id"] for item in device["layers"]}
+        or not source.strip()
+    ):
         raise ValueError("supply data sources and exactly one file per layer ID")
     d = deepcopy(device)
     bins = d["spectrum"] = read_g173(spectrum_file)
@@ -96,3 +99,85 @@ def illuminate(device, spectrum_file, absorbers, *, source):
         layer["absorption_cm1"] = read_absorption(absorbers[layer["id"]], bins)
     d["source"] += " · G173 Global Tilt CSV · " + source
     return loads(json.dumps(d, ensure_ascii=False, allow_nan=False))
+
+
+def read_nk(file, spectrum):
+    """Return n and alpha in cm^-1 by interpolation within a local n,k table."""
+    from math import pi
+
+    rows = _rows(file)
+    if next(rows, None) != ["wavelength_nm", "n", "k"]:
+        raise ValueError("expected wavelength_nm,n,k")
+    x, ns, absorption = [], [], []
+    for row in rows:
+        w, n, k = map(float, row)
+        if (
+            not isfinite(w + n + k)
+            or w <= 0
+            or not 0.01 <= n <= 100
+            or k < 0
+            or (x and w <= x[-1])
+            or len(x) >= 100000
+        ):
+            raise ValueError("invalid optical sample or table size")
+        x.append(w)
+        ns.append(n)
+        absorption.append(4 * pi * k * 1e7 / w)
+    if len(x) < 2:
+        raise ValueError("need at least two samples")
+    result = ([], [])
+    for b in spectrum:
+        w = b["wavelength_nm"]
+        if not x[0] <= w <= x[-1]:
+            raise ValueError(f"no optical coverage at {w} nm")
+        i = max(1, bisect_left(x, w))
+        t = (w - x[i - 1]) / (x[i] - x[i - 1])
+        for col, out in zip((ns, absorption), result):
+            out.append((1 - t) * col[i - 1] + t * col[i])
+    return result
+
+
+def coherent_stack(
+    device, spectrum, tables, *, incident_n, exit_n, source, parasitic=()
+):
+    """Assign one measured n,k CSV per layer. Never extrapolate or fetch data."""
+    from . import loads
+    import json
+
+    d = deepcopy(device)
+    ids = {l["id"] for l in d["layers"]}
+    passive = set(parasitic)
+    if not source.strip() or set(tables) != ids or not passive <= ids:
+        raise ValueError("supply provenance, matching tables and known passive layers")
+    d["spectrum"] = list(spectrum)
+    if not 1 <= len(d["spectrum"]) <= 4096:
+        raise ValueError("invalid spectrum size")
+    d["physics"] = dict(
+        d.get("physics") or {}, coherent=dict(incident_n=incident_n, exit_n=exit_n)
+    )
+    for l in d["layers"]:
+        if l.get("generation_cm3_s", 0):
+            raise ValueError("remove fixed generation before setting illumination")
+        l["index_n"], l["absorption_cm1"] = read_nk(tables[l["id"]], d["spectrum"])
+        l["parasitic"] = l["id"] in passive
+    d["source"] += " · OPT-001 · " + source
+    return loads(json.dumps(d, ensure_ascii=False, allow_nan=False))
+
+
+def integrated_current(spectrum, response):
+    """Integrate matched external QE fractions against weighted bins, mA/cm²."""
+    from math import fsum
+
+    currents = []
+    last = 0.0
+    for b, r in zip(spectrum, response, strict=True):
+        w, p, q = b["wavelength_nm"], b["power_w_m2"], r["eqe"]
+        if r["wavelength_nm"] != w or w <= last or p < 0 or not isfinite(p + w + q):
+            raise ValueError("mismatched or invalid spectral response")
+        currents.append(
+            q * 1.602176634e-19 * p * w * 1e-9 / (6.62607015e-34 * 299792458 * 10)
+        )
+        last = w
+    if not currents:
+        raise ValueError("empty spectrum")
+    return fsum(currents)

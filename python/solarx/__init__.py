@@ -36,7 +36,7 @@ def simulate(device: Device, profile_index: int = 0) -> dict[str, Any]:
     return json.loads(_native.run(_encode(device), profile_index))
 
 
-def eqe(device: Device, probe_w_m2: float = 1.0) -> list[dict[str, float]]:
+def eqe(device: Device, probe_w_m2: float = 1.0) -> list[dict[str, Any]]:
     """Return monochromatic EQE relative to the dark short circuit."""
     return json.loads(_native.response(_encode(device), probe_w_m2))
 
@@ -76,6 +76,9 @@ def arrays(result: dict[str, Any], section: str = "curve") -> dict[str, np.ndarr
 
 from .optics import (  # noqa: E402
     illuminate as illuminate,
+    read_nk as read_nk,
+    coherent_stack as coherent_stack,
+    integrated_current as integrated_current,
     read_absorption as read_absorption,
     read_g173 as read_g173,
 )

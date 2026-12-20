@@ -8,6 +8,14 @@ Build a solar cell layer by layer, calculate its current–voltage curve, then i
 
 **Research preview.** The solver handles one-dimensional drift–diffusion, with steady-state and experimental time-domain modes. The [16-study reconstruction](benchmarks/atlas-results.md) probes 56 device scenarios. Contact assumptions can even reverse the predicted benefit of rear passivation. No predictive accuracy or superiority over another simulator has been established.
 
+## Thin films and paper comparisons
+
+[**16-study AM1.5G report · 论文逐篇对照**](benchmarks/g173.md) · [Optics guide · 光学手册](docs/spectral.md) · [Try the film stack](examples/films.yaml)
+
+The spectral study compares 56 simulated designs with 76 published endpoints. With a reference spectrum and material-specific absorption where available, mean absolute efficiency error fell from 7.534 to 6.854 percentage points on 17 experimental rows. Differences from published SCAPS and wxAMPS values grew. The report includes failures, numerical checks and separate transfer-matrix controls.
+
+Open the film example to inspect EQE, active IQE and parasitic losses. Run [113 public cases](benchmarks/g173.py) with two locally supplied files, including a fixed antireflection coating test. The published scripts use five study builders. The report covers all 16 studies and distinguishes the other local inputs awaiting review.
+
 ## Run your first cell
 
 From the repository root, with stable Rust and Cargo installed, run

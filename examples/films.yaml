@@ -1,0 +1,51 @@
+schema_version: 1
+name: Coherent thin films
+source: OPT-001 synthetic illustration only
+temperature_k: 300
+spectrum:
+  - { wavelength_nm: 450, power_w_m2: 250 }
+  - { wavelength_nm: 600, power_w_m2: 400 }
+  - { wavelength_nm: 800, power_w_m2: 350 }
+physics:
+  coherent: { incident_n: 1, exit_n: 1.5 }
+scan: { start_v: 0, end_v: 0.8, points: 41 }
+layers:
+  - id: Emitter
+    thickness_nm: 75
+    cells: 64
+    gap_ev: 1.12
+    affinity_ev: 4.05
+    epsilon_r: 11.7
+    nc_cm3: 1e19
+    nv_cm3: 1e19
+    mu_n_cm2_vs: 100
+    mu_p_cm2_vs: 50
+    doping_cm3: 1e16
+    srh: { tau_n_ns: 100, tau_p_ns: 100, offset_ev: 0 }
+    absorption_cm1: [10000, 0, 0]
+    index_n: [2.1, 2, 1.95]
+    parasitic: true
+    material:
+      right_emission: { electron_cm_s: 1e5, hole_cm_s: 1e5 }
+      right_tunnel:
+        width_nm: 1
+        electron_ev: 0.2
+        hole_ev: 0.4
+        electron_mass_ratio: 0.3
+        hole_mass_ratio: 0.5
+        electron_cm_s: 1e7
+        hole_cm_s: 1e7
+  - id: Base
+    thickness_nm: 800
+    cells: 64
+    gap_ev: 1.12
+    affinity_ev: 4.05
+    epsilon_r: 11.7
+    nc_cm3: 1e19
+    nv_cm3: 1e19
+    mu_n_cm2_vs: 100
+    mu_p_cm2_vs: 50
+    doping_cm3: -1e16
+    srh: { tau_n_ns: 100, tau_p_ns: 100, offset_ev: 0 }
+    absorption_cm1: [50000, 20000, 5000]
+    index_n: [4.2, 4, 3.8]

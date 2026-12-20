@@ -1,5 +1,8 @@
 # SolarX-1D user and developer guide
 
+[Coherent films, active IQE and interface paths](spectral.md) · [16-study optical replay](../benchmarks/g173.md)
+
+
 [Home](../README.md) · [简体中文](zh.md) · [Transport model](../specs/DD-001.md) · [Benchmarks](../benchmarks/results.md)
 
 ## Choose an entry point

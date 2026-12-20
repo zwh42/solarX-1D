@@ -35,6 +35,10 @@ pub struct Layer {
     /// Signed, fully ionized net donors. Negative means p-type.
     pub doping_cm3: f64,
     pub absorption_cm1: Vec<f64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub index_n: Option<Vec<f64>>,
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub parasitic: bool,
     #[serde(default)]
     pub generation_cm3_s: f64,
     pub srh: Option<Trap>,

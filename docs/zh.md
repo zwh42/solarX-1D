@@ -1,5 +1,8 @@
 ![SolarX-1D · 由合成单结算例生成的 J–V 曲线与最大功率点](figures/solarx.svg)
 
+[相干薄膜、IQE 和界面输运](spectral.md) · [16 篇论文复算与对照](../benchmarks/g173.md)
+
+
 [English README](../README.md) · [English guide](en.md) · [数值验证与本机测试](checks.md) · [架构](architecture.md) · [路线图](roadmap.md)
 
 # SolarX-1D 中文手册

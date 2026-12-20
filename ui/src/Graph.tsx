@@ -51,14 +51,30 @@ function data(run: Run, mode: Mode, probes: Probe[], cn: boolean): Series[] {
       field("generation_cm3_s", cn ? "光生" : "Generation", cool),
       field("recombination_cm3_s", cn ? "净复合" : "Net recombination", hot),
     ];
-  if (mode === "eqe")
-    return [
+  if (mode === "eqe") {
+    const spectral: Series[] = [
       {
         label: "EQE",
         color: cool,
         xy: probes.map((p) => [p.wavelength_nm, p.eqe * 100]),
       },
+      {
+        label: cn ? "有效吸收" : "Active absorption",
+        color: ink,
+        xy: probes.map((p) => [
+          p.wavelength_nm,
+          100 * p.optics.active_absorption,
+        ]),
+      },
     ];
+    const iqe = probes.flatMap((p) =>
+      p.iqe === null
+        ? []
+        : [[p.wavelength_nm, 100 * p.iqe] as [number, number]],
+    );
+    if (iqe.length) spectral.push({ label: "IQE", color: hot, xy: iqe });
+    return spectral;
+  }
   const power = mode === "power";
   return [
     {
@@ -189,7 +205,7 @@ export function Graph({
     bands: cn ? "能量 (eV)" : "Energy (eV)",
     density: "log₁₀ (cm⁻³)",
     rates: cn ? "速率 (cm⁻³ s⁻¹)" : "Rate (cm⁻³ s⁻¹)",
-    eqe: "EQE (%)",
+    eqe: cn ? "光谱响应 (%)" : "Spectral response (%)",
   }[mode];
   const marker =
     electrical && m.vmpp_v != null && m.pmax_mw_cm2 != null

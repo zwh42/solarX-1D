@@ -147,7 +147,7 @@
         "src/python.rs",
         "python/solarx/__init__.py"
       ],
-      "basis": "Original research implementation with Codex from DD-001, EQ-001, HJ-001, FP-001 and EXT-001. No legacy simulator code, decks or automated comparisons.",
+      "basis": "Original research implementation with Codex from DD-001, EQ-001, HJ-001, FP-001 and EXT-001. No legacy simulator code, decks or automated comparisons. Includes OPT-001 integration and checks, AI-assisted with independent review pending.",
       "spec": "DD-001",
       "sources": [
         "https://pmc.ncbi.nlm.nih.gov/articles/PMC7047709/",
@@ -297,7 +297,7 @@
         "ui/src/Graph.tsx",
         "ui/src/style.css"
       ],
-      "basis": "Original Codex-assisted React workbench, local IPC and CLI broker around DD-001 and EXT-001. No third-party interface assets. Lucide icons via package dependency.",
+      "basis": "Original Codex-assisted React workbench, local IPC and CLI broker around DD-001 and EXT-001. No third-party interface assets. Lucide icons via package dependency. Includes OPT-001 integration and checks, AI-assisted with independent review pending.",
       "sources": [
         "https://v2.tauri.app/concept/process-model/",
         "https://lucide.dev/license"
@@ -310,7 +310,7 @@
       "paths": [
         "tests/ui.mjs"
       ],
-      "basis": "Browser tests of steady and transient scans using independent synthetic devices and a locally built solver.",
+      "basis": "Browser tests of steady and transient scans using independent synthetic devices and a locally built solver. Includes OPT-001 integration and checks, AI-assisted with independent review pending.",
       "sources": [],
       "spec": "DD-001"
     },
@@ -580,7 +580,7 @@
         "src/dynamics.rs",
         "python/solarx/optics.py"
       ],
-      "basis": "Original opt-in EXT-001 models, time integration and local CSV readers. No external spectra or device data.",
+      "basis": "Original opt-in EXT-001 models, time integration and local CSV readers. No external spectra or device data. Includes OPT-001 integration and checks, AI-assisted with independent review pending.",
       "sources": [
         "https://www.iue.tuwien.ac.at/phd/quay/node57.html",
         "https://www.iue.tuwien.ac.at/phd/palankovski/node39.html",
@@ -601,7 +601,7 @@
         "tests/extended.rs",
         "tests/optics.py"
       ],
-      "basis": "Independent synthetic physics counterexamples, derivative, conservation and refinement checks. CSV fixtures generated in temporary files.",
+      "basis": "Independent synthetic physics counterexamples, derivative, conservation and refinement checks. CSV fixtures generated in temporary files. Includes OPT-001 integration and checks, AI-assisted with independent review pending.",
       "sources": [],
       "spec": "EXT-001"
     },
@@ -678,6 +678,97 @@
         "https://www.pveducation.org/pvcdrom/solar-cell-operation/quantum-efficiency",
         "https://www.iue.tuwien.ac.at/pdf/ib_2003/CP2002_Gehring_4.pdf"
       ]
+    },
+    {
+      "id": "OPT-002",
+      "kind": "implementation",
+      "paths": [
+        "src/optical.rs",
+        "python/solarx/holdout.py",
+        "benchmarks/g173.py",
+        "benchmarks/stack_study.py"
+      ],
+      "basis": "Original solver and local-only measurement protocol, no external tables. Codex assisted, review pending.",
+      "sources": [
+        "https://arxiv.org/abs/1603.02720",
+        "https://www.pveducation.org/pvcdrom/solar-cell-operation/quantum-efficiency",
+        "https://www.iue.tuwien.ac.at/pdf/ib_2003/CP2002_Gehring_4.pdf"
+      ],
+      "spec": "OPT-001"
+    },
+    {
+      "id": "OPT-003",
+      "kind": "verification",
+      "paths": [
+        "tests/optical.rs"
+      ],
+      "basis": "Independent synthetic interface and optical checks.",
+      "sources": [],
+      "spec": "OPT-001"
+    },
+    {
+      "id": "OPT-004",
+      "kind": "synthetic",
+      "paths": [
+        "examples/films.yaml"
+      ],
+      "basis": "Synthetic 300 K pn junction with illustrative visible-light n, absorption in inverse cm and a rectangular WKB barrier in nm and eV. No measured inputs.",
+      "sources": [],
+      "spec": "OPT-001"
+    },
+    {
+      "id": "OPT-005",
+      "kind": "governance",
+      "paths": [
+        "docs/spectral.md"
+      ],
+      "basis": "Original bilingual operating instructions for OPT-001.",
+      "sources": [
+        "https://arxiv.org/abs/1603.02720",
+        "https://www.pveducation.org/pvcdrom/solar-cell-operation/quantum-efficiency",
+        "https://www.iue.tuwien.ac.at/pdf/ib_2003/CP2002_Gehring_4.pdf"
+      ]
+    },
+    {
+      "id": "OPT-006",
+      "kind": "literature",
+      "paths": [
+        "benchmarks/g173.md"
+      ],
+      "basis": "Original aggregated metrics of independently reconstructed scenarios. Optical sources, modifications, exclusions and DOI locations in the report. No original product files or measured arrays.",
+      "sources": [
+        "https://doi.org/10.1155/2013/421076",
+        "https://doi.org/10.1016/j.egypro.2015.07.809",
+        "https://doi.org/10.1016/j.heliyon.2022.e09800",
+        "https://doi.org/10.1016/j.solmat.2008.06.009",
+        "https://doi.org/10.1088/1742-6596/286/1/012038",
+        "https://doi.org/10.1021/acsphotonics.2c00433",
+        "https://doi.org/10.1021/acsnano.2c09482",
+        "https://doi.org/10.1080/14686996.2018.1458579",
+        "https://doi.org/10.6084/m9.figshare.30093232.v1",
+        "https://doi.org/10.1063/1.5024683",
+        "https://doi.org/10.1038/s41598-023-28506-2",
+        "https://doi.org/10.1039/D1RA02457D",
+        "https://doi.org/10.1038/srep42530",
+        "https://doi.org/10.1021/acsami.8b20535",
+        "https://doi.org/10.1143/JJAP.32.5008",
+        "https://doi.org/10.1103/PhysRevB.43.9569",
+        "https://doi.org/10.5281/zenodo.7116993",
+        "https://doi.org/10.1021/acsomega.2c05912",
+        "https://doi.org/10.1039/D2RA06734J",
+        "https://doi.org/10.1016/j.solener.2020.05.041",
+        "https://doi.org/10.1016/j.heliyon.2024.e31193",
+        "https://doi.org/10.1155/2013/652695",
+        "https://doi.org/10.1088/1674-4926/33/9/093003",
+        "https://doi.org/10.1155/2013/765938",
+        "https://doi.org/10.1039/D3RA03996J",
+        "https://doi.org/10.1016/j.heliyon.2022.e09120",
+        "https://doi.org/10.1155/2016/8982376",
+        "https://doi.org/10.1016/j.solmat.2019.110202",
+        "https://doi.org/10.1155/2023/3312619",
+        "https://www.nlr.gov/grid/solar-resource/spectra-am1.5"
+      ],
+      "spec": "OPT-001"
     }
   ]
 }
