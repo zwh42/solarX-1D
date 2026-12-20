@@ -21,8 +21,84 @@ jobs:
           persist-credentials: false
       - run: python3 tools/check_policy.py
       - run: python3 -m unittest discover -s tests -v
-      - name: Block simulator release during design
+      - name: Block simulator release pending review
         if: startsWith(github.ref, 'refs/tags/v')
         run: |
           echo "::error::No solver release gate yet. See docs/pipeline.md."
           exit 1
+
+  solver:
+    name: Solver and Python wheel
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15, windows-2025]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --all-targets --features python -- -D warnings
+      - run: cargo test --locked
+      - run: cargo test --locked --release
+      - run: python -m pip install "maturin==1.16.0" numpy
+      - run: maturin build --release --locked -i python
+      - run: python -c "import glob,sys,subprocess; subprocess.check_call([sys.executable, '-m', 'pip', 'install', *glob.glob('target/wheels/*.whl')])"
+      - run: python tests/python_api.py
+      - run: python tests/optics.py
+      - run: python tests/atlas.py
+      - name: Recompute paper scenarios and SVGs
+        if: runner.os == 'Linux'
+        run: |
+          cargo build --release --locked
+          python benchmarks/reproduce.py
+          python benchmarks/report.py --check
+          python benchmarks/figures.py --check
+      - name: Recompute extended grids and replay selected inputs
+        if: runner.os == 'Linux' && github.event_name == 'workflow_dispatch'
+        run: |
+          python benchmarks/silicon.py --workers 4
+          python benchmarks/si_contacts.py --workers 4
+          python benchmarks/si_report.py --check
+          python benchmarks/finite.py
+
+  workbench:
+    name: Workbench and desktop worker
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15, windows-2025]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Linux webview dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev
+      - run: npm --prefix ui ci
+      - run: npm --prefix ui run desktop -- --no-bundle
+      - run: cargo build --locked --release
+      - name: Compare desktop and CLI results
+        shell: bash
+        run: |
+          desktop/target/release/solarx-desktop --worker run 0 < examples/junction.yaml > worker.json
+          target/release/solarx run examples/junction.yaml > cli.json
+          cmp cli.json worker.json
+      - name: Chromium integration
+        if: runner.os == 'Linux'
+        run: |
+          ui/node_modules/.bin/playwright install --with-deps chromium
+          python3 src/serve.py &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:4317/ > /dev/null
+          node tests/ui.mjs
