@@ -82,6 +82,13 @@ jobs:
       - name: Linux webview dependencies
         if: runner.os == 'Linux'
         run: |
+          # Neither WebKit nor Chromium uses the Microsoft feed. On this
+          # disposable hosted runner avoid its intermittent HTTP 403 on update.
+          for source in /etc/apt/sources.list.d/*.{list,sources}; do
+            if [[ -f "$source" ]] && grep -qF 'packages.microsoft.com/' "$source"; then
+              sudo mv "$source" "$RUNNER_TEMP/"
+            fi
+          done
           sudo apt-get update
           sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev
       - run: npm --prefix ui ci
