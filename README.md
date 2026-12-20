@@ -14,7 +14,7 @@ Build a solar cell layer by layer, calculate its current–voltage curve, then i
 
 The spectral study compares 56 simulated designs with 76 published endpoints. With a reference spectrum and material-specific absorption where available, mean absolute efficiency error fell from 7.534 to 6.854 percentage points on 17 experimental rows. Differences from published SCAPS and wxAMPS values grew. The report includes failures, numerical checks and separate transfer-matrix controls.
 
-Open the film example to inspect EQE, active IQE and parasitic losses. Run [113 public cases](benchmarks/g173.py) with two locally supplied files, including a fixed antireflection coating test. The published scripts use five study builders. The report covers all 16 studies and distinguishes the other local inputs awaiting review.
+Open the film example to inspect EQE, active IQE and parasitic losses. Run [113 public cases](benchmarks/g173.py) with two locally supplied files, including a fixed antireflection coating test. The default replay ships five study builders. The [full panel runner](benchmarks/panel.py) accepts additional local inputs for all 56 designs. The report covers all 16 studies and distinguishes the other local inputs awaiting review.
 
 ## Run your first cell
 

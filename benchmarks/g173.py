@@ -68,16 +68,16 @@ def illuminate(k, d, mode, source):
     x = np.array([b["wavelength_nm"] for b in g])
     e = 1239.841984 / x
     path = silicon.nominal(key)[2] if key in silicon.DESIGNS else 1
-    for i, l in enumerate(device["layers"]):
+    for i, layer in enumerate(device["layers"]):
         if key.startswith("X01"):
             alpha = (
-                1e5 * np.sqrt(np.maximum(0, e - l["gap_ev"]))
+                1e5 * np.sqrt(np.maximum(0, e - layer["gap_ev"]))
                 if i == 1
                 else np.zeros_like(e)
             )
         elif mode == "B":
             if key == "E04-Si":
-                alpha = 1e4 * np.maximum(0, e - l["gap_ev"]) ** 2
+                alpha = 1e4 * np.maximum(0, e - layer["gap_ev"]) ** 2
             else:
                 alpha = (
                     np.array([silicon.absorption(v) for v in x])
@@ -89,10 +89,10 @@ def illuminate(k, d, mode, source):
             # below the old Si cutoff. No extrapolated optical constants.
             alpha = np.interp(x, w, a, left=0, right=0)
             if mode in ("bare", "coated"):
-                l["index_n"] = np.interp(x, w, n).tolist()
+                layer["index_n"] = np.interp(x, w, n).tolist()
             else:
                 alpha *= np.where(x >= 900, path, 1)
-        l["absorption_cm1"] = alpha.tolist()
+        layer["absorption_cm1"] = alpha.tolist()
     return device
 
 
@@ -135,9 +135,9 @@ def run(source, with_probes=False):
                         if b["wavelength_nm"] in range(350, 1151, 50)
                     ]
                     x["spectrum"] = [x["spectrum"][i] for i in indices]
-                    for l in x["layers"]:
+                    for layer in x["layers"]:
                         for name in ["index_n", "absorption_cm1"]:
-                            l[name] = [l[name][i] for i in indices]
+                            layer[name] = [layer[name][i] for i in indices]
                     row["probes"] = solarx.eqe(x, 1.0)
             except ValueError as error:
                 row["error"] = str(error)

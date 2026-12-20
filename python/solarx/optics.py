@@ -145,7 +145,7 @@ def coherent_stack(
     import json
 
     d = deepcopy(device)
-    ids = {l["id"] for l in d["layers"]}
+    ids = {layer["id"] for layer in d["layers"]}
     passive = set(parasitic)
     if not source.strip() or set(tables) != ids or not passive <= ids:
         raise ValueError("supply provenance, matching tables and known passive layers")
@@ -155,11 +155,13 @@ def coherent_stack(
     d["physics"] = dict(
         d.get("physics") or {}, coherent=dict(incident_n=incident_n, exit_n=exit_n)
     )
-    for l in d["layers"]:
-        if l.get("generation_cm3_s", 0):
+    for layer in d["layers"]:
+        if layer.get("generation_cm3_s", 0):
             raise ValueError("remove fixed generation before setting illumination")
-        l["index_n"], l["absorption_cm1"] = read_nk(tables[l["id"]], d["spectrum"])
-        l["parasitic"] = l["id"] in passive
+        layer["index_n"], layer["absorption_cm1"] = read_nk(
+            tables[layer["id"]], d["spectrum"]
+        )
+        layer["parasitic"] = layer["id"] in passive
     d["source"] += " · OPT-001 · " + source
     return loads(json.dumps(d, ensure_ascii=False, allow_nan=False))
 

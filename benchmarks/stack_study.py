@@ -15,7 +15,7 @@ import solarx
 
 
 def study(device, active, tables, source, bins):
-    if not active or not set(active) <= {l["id"] for l in device["layers"]}:
+    if not active or not set(active) <= {layer["id"] for layer in device["layers"]}:
         raise ValueError("supply active layer IDs")
     d = deepcopy(device)
     if d.get("physics") and d["physics"].get("optics"):

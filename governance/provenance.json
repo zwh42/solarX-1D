@@ -686,7 +686,8 @@
         "src/optical.rs",
         "python/solarx/holdout.py",
         "benchmarks/g173.py",
-        "benchmarks/stack_study.py"
+        "benchmarks/stack_study.py",
+        "benchmarks/panel.py"
       ],
       "basis": "Original solver and local-only measurement protocol, no external tables. Codex assisted, review pending.",
       "sources": [

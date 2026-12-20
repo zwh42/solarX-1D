@@ -1,7 +1,12 @@
 import { useState, useEffect } from "react";
 import { type Entry, type Probe, type Run, show } from "./model";
 
-type Series = { label: string; color: string; xy: [number, number][] };
+type Series = {
+  gaps?: Set<number>;
+  label: string;
+  color: string;
+  xy: [number, number][];
+};
 export type Mode = "jv" | "power" | "bands" | "density" | "rates" | "eqe";
 const hot = "#df521e",
   cool = "#117b83",
@@ -67,12 +72,12 @@ function data(run: Run, mode: Mode, probes: Probe[], cn: boolean): Series[] {
         ]),
       },
     ];
-    const iqe = probes.flatMap((p) =>
-      p.iqe === null
-        ? []
-        : [[p.wavelength_nm, 100 * p.iqe] as [number, number]],
-    );
-    if (iqe.length) spectral.push({ label: "IQE", color: hot, xy: iqe });
+    const iqe: Series = { label: "IQE", color: hot, xy: [], gaps: new Set() };
+    for (const p of probes) {
+      if (p.iqe === null) iqe.gaps!.add(iqe.xy.length);
+      else iqe.xy.push([p.wavelength_nm, 100 * p.iqe]);
+    }
+    if (iqe.xy.length) spectral.push(iqe);
     return spectral;
   }
   const power = mode === "power";
@@ -291,7 +296,10 @@ export function Graph({
           const d = s.xy
             .map(
               ([a, b], j) =>
-                (j ? "L" : "M") + x(a).toFixed(2) + " " + y(b).toFixed(2),
+                (j && !s.gaps?.has(j) ? "L" : "M") +
+                x(a).toFixed(2) +
+                " " +
+                y(b).toFixed(2),
             )
             .join(" ");
           return (
