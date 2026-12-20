@@ -64,3 +64,18 @@ Run `python benchmarks/finite.py` with the wheel installed. This retrospective c
 | Maximum shift at 4× mesh / 四倍网格最大变化 | 5.150 | 0.104 | 0.064 | 0.216 |
 
 Tightening the solver tenfold changed no reported value at seven decimals in V, mA/cm² and percentage points. This does not bound model error. 相比[原始欧姆接触](../benchmarks/silicon-results.md)，效率偏差从 3.869 降到 1.528 个百分点，电压偏差却从约 27 增至 50.6 mV。原先的薄层扰动得到 1.524 个百分点。两种方法都提示前表面少子损失重要。两者使用相同的假设，不能相互独立验证。下一步需同片 EQE、暗态曲线、寿命和接触数据，特别要区分单晶与多晶。其他扩展模型未在这九组上联合标定。
+
+## Separating mesh and statistics / 分离网格与统计效应
+
+Run `python benchmarks/model_controls.py` to compare the same 16 nominal devices under four settings. Start with the public X01, E04 and 04 inputs. Enable three mesh passes at a threshold of one thermal voltage, Fermi–Dirac statistics, or both. Keep original ohmic contacts. Compare maximum power on the same 1000 W/m² external basis. The 64 jobs include repeated baselines. Inspect `outputs/model-controls-public.json` for input digests, cell counts, metrics and failures.
+
+| Absolute efficiency shift (pp) / 效率绝对变化，百分点 | Mesh / 加密 | Statistics / 统计 | Both / 同时 |
+| --- | ---: | ---: | ---: |
+| Public 16 median / 公开 16 例中位数 | 0.00029 | 0.03151 | 0.03025 |
+| Public 16 maximum / 公开 16 例最大值 | 0.10727 | 0.03765 | 0.15257 |
+| Local 56 median / 本地 56 例中位数 | 0.00118 | 0.00186 | 0.00206 |
+| Local 56 maximum / 本地 56 例最大值 | 1.53659 | 4.13429 | 4.13380 |
+
+All 224 local runs completed. A second run gave the same serialized ledger. The 16 public inputs are a subset, with identical efficiencies. Large changes in the local stress cases are sensitivity signals. They provide no evidence of improved experimental accuracy by themselves.
+
+本地 56 例包含公开的 16 例。单独加密时，[Z23](https://doi.org/10.1039/D3RA03996J) 从 22.443% 降至 20.907%，接近先前十六倍网格的 20.882%。单独切换统计时，[P06](https://doi.org/10.1155/2013/652695) 的 Cu₂Te 情景从 18.433% 变为 22.567%，同一研究的 ZnTe 情景仅变约 0.0007 个百分点。因此要逐层检查载流子浓度相对有效态密度的大小。简并修正尚不能与有限速度接触同时启用，不能将两项变化直接相加。

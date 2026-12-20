@@ -28,7 +28,7 @@ The [synthetic n/p junction](examples/junction.yaml) under 650 nm light gives **
 
 ## Explore optional physics
 
-Open [selective contacts](examples/contacts.yaml), a [degenerate emitter](examples/statistics.yaml) or a [forward and reverse ion scan](examples/ion-scan.yaml). The [bilingual model guide](docs/physics.md) covers local AM1.5G and absorption CSV import, mesh refinement, model combinations and time-step checks. All bundled examples use synthetic inputs.
+Open [selective contacts](examples/contacts.yaml), a [degenerate emitter](examples/statistics.yaml) or a [forward and reverse ion scan](examples/ion-scan.yaml). The [bilingual model guide](docs/physics.md) covers local AM1.5G and absorption CSV import, mesh refinement, model combinations and time-step checks. All bundled examples use synthetic inputs. After installing the Python package, run `python benchmarks/model_controls.py` to separate mesh and statistics effects in 16 baseline scenarios.
 
 ## What the benchmarks tell us
 

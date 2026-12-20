@@ -649,6 +649,22 @@
         "https://doi.org/10.1007/s00028-025-01117-2",
         "https://sesame.readthedocs.io/en/latest/physics/intro.html"
       ]
+    },
+    {
+      "id": "EXT-007",
+      "kind": "implementation",
+      "paths": [
+        "benchmarks/model_controls.py"
+      ],
+      "basis": "Original four-way sensitivity and error ledger using independent study builders. Protocol 01 and 04 sources and contributions remain credited in their protocol documents.",
+      "sources": [
+        "https://doi.org/10.1016/j.heliyon.2024.e31193",
+        "https://doi.org/10.1038/s41598-023-28506-2",
+        "https://doi.org/10.1155/2016/8982376",
+        "https://doi.org/10.1016/j.solmat.2019.110202",
+        "https://doi.org/10.1155/2023/3312619"
+      ],
+      "spec": "EXT-001"
     }
   ]
 }
