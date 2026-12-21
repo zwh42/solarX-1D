@@ -99,6 +99,13 @@ try {
     for (const tab of ["Carriers", "Rates", "P–V", "EQE"])
       await btn(tab).click();
     await page.locator(".plot circle").first().waitFor();
+    await page.getByText("IQE", { exact: true }).waitFor();
+    const spectrumDownload = page.waitForEvent("download");
+    await btn("EQE / IQE CSV · 1 W/m²").click();
+    assert.match(
+      await readFile(await (await spectrumDownload).path(), "utf8"),
+      /eqe,iqe,reflectance,transmittance,active_absorption,parasitic_absorption/,
+    );
     const download = page.waitForEvent("download");
     await btn("J–V CSV").click();
     assert.match(

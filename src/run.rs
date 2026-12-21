@@ -12,6 +12,7 @@ pub struct Run {
     pub device: Device,
     pub incident_w_m2: f64,
     pub generated_ma_cm2: f64,
+    pub optical: Vec<crate::Budget>,
     pub curve: Vec<Point>,
     pub metrics: Metrics,
     pub profile: Profile,
@@ -320,6 +321,7 @@ pub fn run_with_progress(
         digest: d.digest()?,
         device: d.clone(),
         generated_ma_cm2: grid.generated / 10.,
+        optical: grid.optical,
         incident_w_m2: grid.incident,
         metrics: if cfg.transient.is_some() {
             Metrics::default()
@@ -336,6 +338,8 @@ pub struct Response {
     pub wavelength_nm: f64,
     pub probe_w_m2: f64,
     pub eqe: f64,
+    pub iqe: Option<f64>,
+    pub optics: crate::Budget,
 }
 
 pub fn eqe(d: &Device, probe_w_m2: f64) -> Result<Vec<Response>, String> {
@@ -354,31 +358,47 @@ pub fn eqe(d: &Device, probe_w_m2: f64) -> Result<Vec<Response>, String> {
             points: 1,
         };
     }
-    for b in &mut test.spectrum {
-        b.power_w_m2 = 0.;
-    }
+    test.spectrum.truncate(1);
+    test.spectrum[0].power_w_m2 = 0.;
     for l in &mut test.layers {
         l.generation_cm3_s = 0.;
+        l.absorption_cm1.truncate(1);
+        if let Some(n) = &mut l.index_n {
+            n.truncate(1);
+        }
     }
     let short = |device: &Device| {
-        simulate(device, 0)?
-            .metrics
+        let run = simulate(device, 0)?;
+        run.metrics
             .jsc_ma_cm2
+            .map(|j| (j, run.optical.into_iter().next().unwrap()))
             .ok_or_else(|| "EQE: missing terminal short-circuit bracket".to_owned())
     };
-    let dark = short(&test)?;
+    let dark = short(&test)?.0;
     let mut out = Vec::new();
-    for i in 0..test.spectrum.len() {
-        let wavelength_nm = test.spectrum[i].wavelength_nm;
-        test.spectrum[i].power_w_m2 = probe_w_m2;
-        let current = short(&test)? - dark;
+    for (i, b) in d.spectrum.iter().enumerate() {
+        let wavelength_nm = b.wavelength_nm;
+        test.spectrum[0] = crate::Bin {
+            wavelength_nm,
+            power_w_m2: probe_w_m2,
+        };
+        for (target, source) in test.layers.iter_mut().zip(&d.layers) {
+            target.absorption_cm1[0] = source.absorption_cm1[i];
+            if let (Some(a), Some(b)) = (&mut target.index_n, &source.index_n) {
+                a[0] = b[i];
+            }
+        }
+        let (light, optics) =
+            short(&test).map_err(|e| format!("EQE at {wavelength_nm} nm: {e}"))?;
+        let current = light - dark;
         let eqe = current * 10. * crate::HC / (Q * probe_w_m2 * wavelength_nm * 1e-9);
         out.push(Response {
             wavelength_nm,
             probe_w_m2,
             eqe,
+            iqe: (optics.active_absorption > 1e-12).then(|| eqe / optics.active_absorption),
+            optics,
         });
-        test.spectrum[i].power_w_m2 = 0.;
     }
     Ok(out)
 }

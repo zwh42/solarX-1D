@@ -43,6 +43,7 @@ pub(crate) struct Grid {
     pub vt: f64,
     pub sites: Vec<Site>,
     pub incident: f64,
+    pub optical: Vec<crate::Budget>,
     pub generated: f64,
     pub history: Option<crate::dynamics::History>,
 }
@@ -115,6 +116,17 @@ impl Grid {
             .iter()
             .map(|b| b.power_w_m2 * b.wavelength_nm * 1e-9 / HC)
             .collect();
+        let (coherent, optical) = if let Some(media) = cfg.coherent {
+            photons.clear();
+            crate::optical::stack(d, media, widths)?
+        } else {
+            (
+                vec![],
+                (0..d.spectrum.len())
+                    .map(|j| crate::optical::incoherent(d, j))
+                    .collect::<Result<_, _>>()?,
+            )
+        };
         let mut back = vec![0.; photons.len()];
         if let Some(o) = cfg.optics {
             for (j, flux) in photons.iter_mut().enumerate() {
@@ -133,7 +145,10 @@ impl Grid {
             }
         }
         for (layer, l) in d.layers.iter().enumerate() {
-            let m = l.material.unwrap_or_default();
+            let mut m = l.material.unwrap_or_default();
+            if let (Some(t), Some(base)) = (m.right_tunnel, m.right_emission) {
+                m.right_emission = Some(t.augment(base));
+            }
             let gap = l.gap_ev - narrowing(l);
             let (n, ni2) = neutral_n(l, vt);
             let log_n0 = log_left
@@ -203,8 +218,13 @@ impl Grid {
                 let mut g = l.generation_cm3_s * 1e6;
                 for (flux, &alpha) in photons.iter_mut().zip(&l.absorption_cm1) {
                     let absorbed = -*flux * (-alpha * 100. * h).exp_m1();
-                    g += absorbed / h;
+                    if !l.parasitic {
+                        g += absorbed / h;
+                    }
                     *flux -= absorbed;
+                }
+                if !coherent.is_empty() {
+                    g += coherent[sites.len().saturating_sub(1)];
                 }
                 generated += Q * g * h;
                 let site = Site {
@@ -258,7 +278,9 @@ impl Grid {
             for s in sites.iter_mut().rev().skip(1).filter(|s| s.width > 0.) {
                 for (flux, &a) in back.iter_mut().zip(&d.layers[s.layer].absorption_cm1) {
                     let absorbed = -*flux * (-a * 100. * s.width).exp_m1();
-                    s.generation += absorbed / s.width;
+                    if !d.layers[s.layer].parasitic {
+                        s.generation += absorbed / s.width;
+                    }
                     *flux -= absorbed;
                 }
                 generated += Q * s.generation * s.width;
@@ -275,6 +297,7 @@ impl Grid {
         Ok(Self {
             sites,
             history: None,
+            optical,
             vt,
             incident: d.spectrum.iter().map(|b| b.power_w_m2).sum(),
             generated,

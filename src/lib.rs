@@ -2,7 +2,9 @@
 #![forbid(unsafe_code)]
 mod dynamics;
 mod models;
+mod optical;
 pub use models::*;
+pub use optical::Budget;
 mod input;
 pub use input::*;
 

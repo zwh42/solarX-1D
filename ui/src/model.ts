@@ -17,6 +17,8 @@ export type Layer = {
   mu_p_cm2_vs: number;
   doping_cm3: number;
   absorption_cm1: number[];
+  index_n?: number[];
+  parasitic?: boolean;
   srh: null | { tau_n_ns: number; tau_p_ns: number; offset_ev: number };
 };
 export type Device = {
@@ -54,7 +56,35 @@ export type Run = {
   profile: { index: number; cells: Record<string, number>[] };
 };
 export type Entry = { id: number; run: Run };
-export type Probe = { eqe: number; wavelength_nm: number; probe_w_m2: number };
+export type Probe = {
+  eqe: number;
+  iqe: number | null;
+  wavelength_nm: number;
+  probe_w_m2: number;
+  optics: {
+    reflectance: number;
+    transmittance: number;
+    active_absorption: number;
+    parasitic_absorption: number;
+  };
+};
+export function spectralCsv(probes: Probe[]) {
+  return [
+    "wavelength_nm,probe_w_m2,eqe,iqe,reflectance,transmittance,active_absorption,parasitic_absorption",
+    ...probes.map((p) =>
+      [
+        p.wavelength_nm,
+        p.probe_w_m2,
+        p.eqe,
+        p.iqe ?? "",
+        p.optics.reflectance,
+        p.optics.transmittance,
+        p.optics.active_absorption,
+        p.optics.parasitic_absorption,
+      ].join(","),
+    ),
+  ].join("\n");
+}
 
 let active = "";
 async function call(

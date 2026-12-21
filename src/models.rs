@@ -13,6 +13,25 @@ parameters!(Contact,electron_cm_s:f64,hole_cm_s:f64,barrier_ev:Option<f64>);
 parameters!(Transfer,electron_cm_s:f64,hole_cm_s:f64);
 parameters!(Mesh,passes:usize,threshold_kt:f64);
 parameters!(Time,dt_s:f64,reverse:bool);
+parameters!(Coating,index_n:f64,thickness_nm:f64);
+parameters!(Media,incident_n:f64,exit_n:f64);
+parameters!(Tunnel,width_nm:f64,electron_ev:f64,hole_ev:f64,electron_mass_ratio:f64,hole_mass_ratio:f64,electron_cm_s:f64,hole_cm_s:f64);
+impl Tunnel {
+    pub(crate) fn augment(self, base: Transfer) -> Transfer {
+        let attenuate = |mass: f64, height: f64| {
+            let hbar = 6.62607015e-34 / std::f64::consts::TAU;
+            (-2. * self.width_nm * 1e-9 * (2. * mass * 9.1093837139e-31 * crate::Q * height).sqrt()
+                / hbar)
+                .exp()
+        };
+        Transfer {
+            electron_cm_s: base.electron_cm_s
+                + self.electron_cm_s * attenuate(self.electron_mass_ratio, self.electron_ev),
+            hole_cm_s: base.hole_cm_s
+                + self.hole_cm_s * attenuate(self.hole_mass_ratio, self.hole_ev),
+        }
+    }
+}
 parameters!(Optics,front:f64,rear:f64);
 parameters!(Narrowing,energy_ev:f64,reference_cm3:f64);
 parameters!(Mobility,min_n_cm2_vs:f64,min_p_cm2_vs:f64,dopant_cm3:f64,injection_cm3:f64,gamma:f64,delta:f64);
@@ -28,6 +47,10 @@ pub struct Physics {
     pub front: Option<Contact>,
     pub rear: Option<Contact>,
     pub optics: Option<Optics>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub coherent: Option<Media>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub coating: Option<Coating>,
     pub adaptive: Option<Mesh>,
     pub transient: Option<Time>,
     pub fermi_dirac: bool,
@@ -36,6 +59,8 @@ pub struct Physics {
 #[serde(default, deny_unknown_fields)]
 pub struct Material {
     pub right_emission: Option<Transfer>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub right_tunnel: Option<Tunnel>,
     pub narrowing: Option<Narrowing>,
     pub mobility: Option<Mobility>,
     pub auger: Option<Enhancement>,
@@ -71,6 +96,22 @@ impl Device {
         let cfg = self.physics.unwrap_or_default();
         let check = crate::input::check;
         let positive = |name, x| check(name, x, 1e-20, 1e25);
+        if let Some(a) = cfg.coating {
+            if cfg.coherent.is_none() {
+                return Err("coating requires coherent media".into());
+            }
+            check("coating.index_n", a.index_n, 0.01, 100.)?;
+            check("coating.thickness_nm", a.thickness_nm, 0.01, 1e7)?;
+        }
+        if let Some(o) = cfg.coherent {
+            if cfg.optics.is_some() || self.spectrum.is_empty() {
+                return Err(
+                    "coherent optics requires a spectrum and excludes scalar mirrors".into(),
+                );
+            }
+            check("incident_n", o.incident_n, 0.01, 100.)?;
+            check("exit_n", o.exit_n, 0.01, 100.)?;
+        }
         if let Some(r) = cfg.optics {
             check("optics.front", r.front, 0., 1.)?;
             check("optics.rear", r.rear, 0., 1.)?;
@@ -89,6 +130,35 @@ impl Device {
         }
         for (i, l) in self.layers.iter().enumerate() {
             let m = l.material.unwrap_or_default();
+            match (&l.index_n, cfg.coherent) {
+                (Some(values), Some(_)) if values.len() == self.spectrum.len() => {
+                    for &n in values {
+                        check("index_n", n, 0.01, 100.)?;
+                    }
+                }
+                (None, None) => {}
+                _ => {
+                    return Err(format!(
+                        "{}: coherent optics requires one index_n per bin in every layer, otherwise omit index_n",
+                        l.id
+                    ));
+                }
+            }
+            if let Some(t) = m.right_tunnel {
+                if m.right_emission.is_none() {
+                    return Err("right_tunnel requires right_emission".into());
+                }
+                check("width_nm", t.width_nm, 1e-6, 1e4)?;
+                for v in [t.electron_ev, t.hole_ev] {
+                    check("barrier height", v, 1e-9, 10.)?;
+                }
+                for v in [t.electron_mass_ratio, t.hole_mass_ratio] {
+                    check("mass ratio", v, 1e-6, 100.)?;
+                }
+                for v in [t.electron_cm_s, t.hole_cm_s] {
+                    check("attempt velocity", v, 1e-12, 1e12)?;
+                }
+            }
             if let Some(n) = m.narrowing {
                 check("energy_ev", n.energy_ev, 0., 6.)?;
                 positive("reference_cm3", n.reference_cm3)?;

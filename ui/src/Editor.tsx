@@ -156,6 +156,20 @@ const materialOptions = [
     { electron_cm_s: 1e6, hole_cm_s: 1e6 },
   ],
   [
+    "right_tunnel",
+    "Right WKB path · requires emission",
+    "右侧 WKB 隧穿 · 需启用热发射",
+    {
+      width_nm: 1,
+      electron_ev: 0.2,
+      hole_ev: 0.4,
+      electron_mass_ratio: 0.3,
+      hole_mass_ratio: 0.5,
+      electron_cm_s: 1e7,
+      hole_cm_s: 1e7,
+    },
+  ],
+  [
     "ions",
     "Mobile ions · transient only",
     "移动离子 · 仅瞬态",
@@ -176,6 +190,18 @@ const deviceOptions = [
     { electron_cm_s: 3e3, hole_cm_s: 1e7, barrier_ev: null },
   ],
   ["optics", "Reflectance", "反射率", { front: 0.04, rear: 0.85 }],
+  [
+    "coherent",
+    "Coherent films · omit mirrors",
+    "相干薄膜 · 请关闭反射率",
+    { incident_n: 1, exit_n: 1.5 },
+  ],
+  [
+    "coating",
+    "Coating · coherent only",
+    "减反膜 · 仅相干模式",
+    { index_n: 2, thickness_nm: 75 },
+  ],
   ["adaptive", "Mesh refinement", "网格加密", { passes: 2, threshold_kt: 1 }],
   ["transient", "Time scan", "瞬态扫描", { dt_s: 1e-4, reverse: true }],
   ["fermi_dirac", "Fermi–Dirac statistics", "费米–狄拉克统计", true],
@@ -431,6 +457,52 @@ export function Editor({ d, edit, cn, open, busy, idx, set, sweep }: Props) {
               />
             ))}
           </div>
+          <details className="advanced">
+            <summary>{t("Optical properties", "光学参数")}</summary>
+            <label>
+              <input
+                type="checkbox"
+                checked={!!l.parasitic}
+                onChange={(e) => patch({ parasitic: e.target.checked })}
+              />
+              {t("Parasitic absorption only", "仅寄生吸收")}
+            </label>
+            {d.spectrum.length <= 16 ? (
+              d.spectrum.map((b, i) => (
+                <div key={i} className="grid">
+                  <Num
+                    label={b.wavelength_nm + " nm · α (cm⁻¹)"}
+                    value={l.absorption_cm1[i]}
+                    on={(v) =>
+                      patch({
+                        absorption_cm1: l.absorption_cm1.map((a, j) =>
+                          i === j ? v : a,
+                        ),
+                      })
+                    }
+                  />
+                  {l.index_n && (
+                    <Num
+                      label={b.wavelength_nm + " nm · n"}
+                      value={l.index_n[i]}
+                      on={(v) =>
+                        patch({
+                          index_n: l.index_n?.map((a, j) => (i === j ? v : a)),
+                        })
+                      }
+                    />
+                  )}
+                </div>
+              ))
+            ) : (
+              <p>
+                {t(
+                  "Edit long spectra in the device file.",
+                  "长光谱请在器件文件中编辑。",
+                )}
+              </p>
+            )}
+          </details>
           <Advanced
             cn={cn}
             layer
@@ -534,7 +606,18 @@ export function Editor({ d, edit, cn, open, busy, idx, set, sweep }: Props) {
           <Advanced
             cn={cn}
             value={d.physics}
-            update={(physics) => edit({ ...d, physics })}
+            update={(physics) =>
+              edit({
+                ...d,
+                physics,
+                layers: d.layers.map((layer) => ({
+                  ...layer,
+                  index_n: physics.coherent
+                    ? (layer.index_n ?? d.spectrum.map(() => 1.5))
+                    : undefined,
+                })),
+              })
+            }
           />
           <h2>
             {t("Illumination", "入射光")} · {d.spectrum.length}{" "}

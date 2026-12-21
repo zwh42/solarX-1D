@@ -27,6 +27,7 @@ import {
   csv,
   layers,
   snapshot,
+  spectralCsv,
   cancel,
 } from "./model";
 import "./style.css";
@@ -365,7 +366,16 @@ function App() {
                         </select>
                       </label>
                     ) : mode === "eqe" ? (
-                      <small>1 W/m²</small>
+                      <button
+                        className="plain"
+                        disabled={!probes.length || busy}
+                        onClick={() =>
+                          save("spectrum-" + id + ".csv", spectralCsv(probes))
+                        }
+                      >
+                        <Download />
+                        EQE / IQE CSV · 1 W/m²
+                      </button>
                     ) : (
                       <label>
                         <input
