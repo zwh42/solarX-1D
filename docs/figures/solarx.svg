@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" font-family="Arial, sans-serif">
+<title>SolarX-1D · synthetic junction · J–V curve and maximum power point</title>
+<rect width="1200" height="360" rx="22" fill="#15243a"/>
+<defs><linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ff8a42" stop-opacity=".35"/><stop offset="1" stop-color="#ff8a42" stop-opacity=".02"/></linearGradient></defs>
+<g transform="translate(32 41) scale(.225)">
+  <path d="M92 252a164 164 0 0 1 328 0Z" fill="#ff803e"/>
+  <path d="M92 276h328l-22 38H114Z" fill="#ffb64f"/>
+  <path d="M128 338h256l-22 38H150Z" fill="#ffe8b6"/>
+  <path d="M164 400h184l-13 22H177Z" fill="#fff8eb"/>
+</g>
+<text x="165" y="123" font-size="71" fill="#ffffff" font-weight="700" text-anchor="start">SolarX-1D</text>
+<text x="56" y="197" font-size="31" fill="#ffffff" font-weight="400" text-anchor="start">Drift–diffusion for solar cells</text>
+<text x="57" y="244" font-size="21" fill="#bed2df" font-weight="400" text-anchor="start">Rust solver    /    Python    /    Desktop    /    Web</text>
+<path d="M57 280H505" fill="none" stroke="#3b5065" stroke-width="1"/>
+<text x="57" y="318" font-size="20" fill="#ffbf8d" font-weight="400" text-anchor="start">Synthetic junction   ·   650 nm   ·   1,000 W/m²</text>
+<text x="632" y="42" font-size="18" fill="#bed2df" font-weight="400" text-anchor="start">J  (mA/cm²)</text>
+<text x="1138" y="331" font-size="18" fill="#bed2df" font-weight="400" text-anchor="end">V</text>
+<path d="M632 290.0H1133" fill="none" stroke="#34475c" stroke-width="1"/>
+<text x="615" y="296.0" font-size="16" fill="#bed2df" font-weight="400" text-anchor="end">0</text>
+<path d="M632 235.0H1133" fill="none" stroke="#34475c" stroke-width="1"/>
+<text x="615" y="241.0" font-size="16" fill="#bed2df" font-weight="400" text-anchor="end">10</text>
+<path d="M632 180.0H1133" fill="none" stroke="#34475c" stroke-width="1"/>
+<text x="615" y="186.0" font-size="16" fill="#bed2df" font-weight="400" text-anchor="end">20</text>
+<path d="M632 125.0H1133" fill="none" stroke="#34475c" stroke-width="1"/>
+<text x="615" y="131.0" font-size="16" fill="#bed2df" font-weight="400" text-anchor="end">30</text>
+<path d="M632 70.0H1133" fill="none" stroke="#34475c" stroke-width="1"/>
+<text x="615" y="76.0" font-size="16" fill="#bed2df" font-weight="400" text-anchor="end">40</text>
+<path d="M632.0 70V290" fill="none" stroke="#34475c" stroke-width="1"/>
+<text x="632.0" y="313" font-size="16" fill="#bed2df" font-weight="400" text-anchor="middle">0.0</text>
+<path d="M715.5 70V290" fill="none" stroke="#34475c" stroke-width="1"/>
+<text x="715.5" y="313" font-size="16" fill="#bed2df" font-weight="400" text-anchor="middle">0.1</text>
+<path d="M799.0 70V290" fill="none" stroke="#34475c" stroke-width="1"/>
+<text x="799.0" y="313" font-size="16" fill="#bed2df" font-weight="400" text-anchor="middle">0.2</text>
+<path d="M882.5 70V290" fill="none" stroke="#34475c" stroke-width="1"/>
+<text x="882.5" y="313" font-size="16" fill="#bed2df" font-weight="400" text-anchor="middle">0.3</text>
+<path d="M966.0 70V290" fill="none" stroke="#34475c" stroke-width="1"/>
+<text x="966.0" y="313" font-size="16" fill="#bed2df" font-weight="400" text-anchor="middle">0.4</text>
+<path d="M1049.5 70V290" fill="none" stroke="#34475c" stroke-width="1"/>
+<text x="1049.5" y="313" font-size="16" fill="#bed2df" font-weight="400" text-anchor="middle">0.5</text>
+<path d="M1133.0 70V290" fill="none" stroke="#34475c" stroke-width="1"/>
+<text x="1133.0" y="313" font-size="16" fill="#bed2df" font-weight="400" text-anchor="middle">0.6</text>
+<path d="M632.0 90.0L648.7 90.67L665.4 91.35L682.1 92.06L698.8 92.79L715.5 93.55L732.2 94.33L748.9 95.13L765.6 95.97L782.3 96.83L799.0 97.72L815.7 98.65L832.4 99.61L849.1 100.61L865.8 101.65L882.5 102.74L899.2 103.9L915.9 105.15L932.6 106.56L949.3 108.24L966.0 110.41L982.7 113.57L999.4 118.69L1016.1 127.8L1032.8 145.08L1049.5 179.21L1066.2 248.05L1071.19 290.0H632Z" fill="url(#sun)" stroke="none" stroke-width="0"/>
+<path d="M632.0 90.0L648.7 90.67L665.4 91.35L682.1 92.06L698.8 92.79L715.5 93.55L732.2 94.33L748.9 95.13L765.6 95.97L782.3 96.83L799.0 97.72L815.7 98.65L832.4 99.61L849.1 100.61L865.8 101.65L882.5 102.74L899.2 103.9L915.9 105.15L932.6 106.56L949.3 108.24L966.0 110.41L982.7 113.57L999.4 118.69L1016.1 127.8L1032.8 145.08L1049.5 179.21L1066.2 248.05L1071.19 290.0" fill="none" stroke="#ff8847" stroke-width="4"/>
+<path d="M632 118.69H999.4V290" fill="none" stroke="#f9ca9a" stroke-dasharray="5 6"/>
+<circle cx="999.4" cy="118.69" r="8" fill="#ffffff" stroke="#ff8847" stroke-width="4"/>
+<text x="977.4" y="164.69" font-size="16" fill="#f9ca9a" font-weight="700" text-anchor="end">MPP</text>
+<text x="977.4" y="196.69" font-size="22" fill="#ffffff" font-weight="700" text-anchor="end">0.440 V   ·   13.71 mW/cm²</text>
+</svg>

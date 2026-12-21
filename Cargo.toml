@@ -1,0 +1,31 @@
+[package]
+name = "solarx-1d"
+version = "0.1.0-dev"
+edition = "2024"
+rust-version = "1.89"
+description = "One-dimensional photovoltaic drift–diffusion research simulator"
+license = "Apache-2.0"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+name = "solarx"
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "solarx"
+path = "src/main.rs"
+
+[features]
+python = ["dep:pyo3"]
+
+[dependencies]
+pyo3 = { version = "0.30", optional = true, features = ["abi3-py310"] }
+rayon = "1.11"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+serde-saphyr = { version = "3.1", default-features = false, features = ["deserialize"] }
+sha2 = "0.10"
+
+[profile.release]
+lto = "thin"

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "name": "Intrinsic reference",
+  "source": "EQ-001 synthetic dark layer. Effective DOS chosen for ni=1e10 cm^-3.",
+  "temperature_k": 300,
+  "spectrum": [],
+  "scan": {"start_v": 0, "end_v": 0, "points": 1},
+  "layers": [{
+    "id": "Intrinsic",
+    "thickness_nm": 1000,
+    "cells": 32,
+    "gap_ev": 1.0,
+    "affinity_ev": 4.0,
+    "epsilon_r": 10,
+    "nc_cm3": 2.50974910997991e+18,
+    "nv_cm3": 2.50974910997991e+18,
+    "mu_n_cm2_vs": 100,
+    "mu_p_cm2_vs": 50,
+    "doping_cm3": 0,
+    "absorption_cm1": []
+  }]
+}

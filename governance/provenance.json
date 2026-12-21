@@ -120,6 +120,86 @@
       ]
     },
     {
+      "id": "BUILD-001",
+      "kind": "build",
+      "paths": [
+        "Cargo.toml",
+        "Cargo.lock",
+        "pyproject.toml"
+      ],
+      "basis": "Original CPU solver manifest and cargo-generated dependency lock. No vendored packages.",
+      "sources": [
+        "https://crates.io/"
+      ]
+    },
+    {
+      "id": "CORE-001",
+      "kind": "implementation",
+      "paths": [
+        "src/band.rs",
+        "src/batch.rs",
+        "src/input.rs",
+        "src/lib.rs",
+        "src/main.rs",
+        "src/run.rs",
+        "src/solver.rs",
+        "src/transport.rs",
+        "src/python.rs",
+        "python/solarx/__init__.py"
+      ],
+      "basis": "Original research implementation with Codex from DD-001, EQ-001, HJ-001, FP-001 and EXT-001. No legacy simulator code, decks or automated comparisons.",
+      "spec": "DD-001",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7047709/",
+        "https://pyo3.rs/main/parallelism"
+      ]
+    },
+    {
+      "id": "CHECK-001",
+      "kind": "verification",
+      "paths": [
+        "tests/transport.rs",
+        "tests/python_api.py"
+      ],
+      "basis": "Synthetic acceptance and cross-entry checks for DD-001, HJ-001, FP-001 and EXT-001. Additional matrix, Jacobian and EQ-001 tests live beside the solver.",
+      "spec": "DD-001",
+      "sources": []
+    },
+    {
+      "id": "CASE-001",
+      "kind": "synthetic",
+      "paths": [
+        "examples/intrinsic.json"
+      ],
+      "basis": "Constructed Nc=Nv=ni exp(Eg/(2 kT)) for EQ-001. No random parameters.",
+      "spec": "EQ-001",
+      "sources": []
+    },
+    {
+      "id": "CASE-002",
+      "kind": "synthetic",
+      "paths": [
+        "examples/junction.yaml"
+      ],
+      "basis": "Fixed monochromatic junction from the DD-001 addendum.",
+      "spec": "DD-001",
+      "sources": []
+    },
+    {
+      "id": "PAPER-001",
+      "kind": "literature",
+      "paths": [
+        "benchmarks/protocol.md"
+      ],
+      "basis": "Codex-assisted pre-run case selection from CC BY 4.0 articles. See protocol for credit, modifications and non-equivalent assumptions.",
+      "sources": [
+        "https://doi.org/10.1016/j.heliyon.2024.e31193",
+        "https://doi.org/10.1038/s41598-023-28506-2",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "spec": "DD-001"
+    },
+    {
       "id": "EQ-001",
       "kind": "spec",
       "paths": [
@@ -129,6 +209,122 @@
       "sources": [
         "https://tsapps.nist.gov/publication/get_pdf.cfm?pub_id=925626#page=2"
       ]
+    },
+    {
+      "id": "PAPER-003",
+      "kind": "literature",
+      "paths": [
+        "benchmarks/results.md"
+      ],
+      "basis": "Locally recomputed E04 and X01 simulation differences under protocol 01. Credit and changes documented there.",
+      "sources": [
+        "https://doi.org/10.1016/j.heliyon.2024.e31193",
+        "https://doi.org/10.1038/s41598-023-28506-2",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "spec": "DD-001"
+    },
+    {
+      "id": "REPRO-001",
+      "kind": "implementation",
+      "paths": [
+        "benchmarks/reproduce.py",
+        "benchmarks/report.py",
+        "benchmarks/figures.py"
+      ],
+      "basis": "Independent DD-001 study construction, scoring and chart generation using cited facts. Adaptation details in protocol 01.",
+      "sources": [
+        "https://doi.org/10.1016/j.heliyon.2024.e31193",
+        "https://doi.org/10.1038/s41598-023-28506-2",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "spec": "DD-001"
+    },
+    {
+      "id": "ART-001",
+      "kind": "figure",
+      "paths": [
+        "docs/figures/mark.svg",
+        "docs/figures/solarx.svg",
+        "docs/figures/x01.svg"
+      ],
+      "basis": "Original solar mark and rendered data from the synthetic junction and X01. Chart cites Table 6 and protocol 01.",
+      "sources": [
+        "https://doi.org/10.1016/j.heliyon.2024.e31193",
+        "https://doi.org/10.1038/s41598-023-28506-2",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "spec": "DD-001"
+    },
+    {
+      "id": "PERF-001",
+      "kind": "implementation",
+      "paths": [
+        "benchmarks/timing.py"
+      ],
+      "basis": "Original local synthetic workload with output identity checks. No third-party tools.",
+      "sources": [],
+      "spec": "DD-001"
+    },
+    {
+      "id": "BUILD-002",
+      "kind": "build",
+      "paths": [
+        "desktop/Cargo.toml",
+        "desktop/Cargo.lock",
+        "desktop/tauri.conf.json",
+        "ui/package-lock.json",
+        "ui/package.json",
+        "ui/tsconfig.json"
+      ],
+      "basis": "Tauri workbench configuration and generated lockfiles. No vendored libraries or binary icons. Review required before distribution.",
+      "sources": [
+        "https://crates.io/",
+        "https://registry.npmjs.org/"
+      ]
+    },
+    {
+      "id": "UI-001",
+      "kind": "implementation",
+      "paths": [
+        "desktop/build.rs",
+        "desktop/src/main.rs",
+        "src/serve.py",
+        "ui/index.html",
+        "ui/src/main.tsx",
+        "ui/src/model.ts",
+        "ui/src/Editor.tsx",
+        "ui/src/Graph.tsx",
+        "ui/src/style.css"
+      ],
+      "basis": "Original Codex-assisted React workbench, local IPC and CLI broker around DD-001 and EXT-001. No third-party interface assets. Lucide icons via package dependency.",
+      "sources": [
+        "https://v2.tauri.app/concept/process-model/",
+        "https://lucide.dev/license"
+      ],
+      "spec": "DD-001"
+    },
+    {
+      "id": "UI-002",
+      "kind": "verification",
+      "paths": [
+        "tests/ui.mjs"
+      ],
+      "basis": "Browser tests of steady and transient scans using independent synthetic devices and a locally built solver.",
+      "sources": [],
+      "spec": "DD-001"
+    },
+    {
+      "id": "UI-003",
+      "kind": "governance",
+      "paths": [
+        "docs/workbench.md",
+        "docs/en.md",
+        "docs/zh.md",
+        "docs/checks.md"
+      ],
+      "basis": "Codex-assisted interaction contract, bilingual instructions and actual local checks. Paper results link to the individual attribution records.",
+      "sources": []
     },
     {
       "id": "PH-001",
@@ -155,6 +351,209 @@
       ]
     },
     {
+      "id": "ATLAS-002",
+      "kind": "implementation",
+      "paths": [
+        "benchmarks/run_atlas.py",
+        "benchmarks/physics.py",
+        "benchmarks/comparisons.py"
+      ],
+      "basis": "Independent numerical diagnostics, serialization and scalar comparisons for study runners. No third-party simulation files.",
+      "sources": [
+        "https://doi.org/10.1016/j.heliyon.2024.e31193",
+        "https://doi.org/10.1038/s41598-023-28506-2",
+        "https://doi.org/10.1016/j.solener.2020.05.041",
+        "https://doi.org/10.1021/acsomega.2c05912",
+        "https://doi.org/10.1039/D2RA06734J",
+        "https://doi.org/10.1155/2013/652695",
+        "https://doi.org/10.1088/1674-4926/33/9/093003",
+        "https://doi.org/10.1155/2013/765938",
+        "https://doi.org/10.1016/j.egypro.2015.07.809",
+        "https://doi.org/10.1155/2013/421076",
+        "https://doi.org/10.1039/D3RA03996J",
+        "https://doi.org/10.1016/j.heliyon.2022.e09800",
+        "https://doi.org/10.1016/j.heliyon.2022.e09120",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6558638/",
+        "https://doi.org/10.1063/1.1736034",
+        "https://doi.org/10.1016/j.solener.2016.02.015"
+      ],
+      "spec": "DD-001"
+    },
+    {
+      "id": "SI-001",
+      "kind": "literature",
+      "paths": [
+        "benchmarks/silicon.md"
+      ],
+      "basis": "Conventional crystalline silicon selection, limits, control groups and independent approximations before evaluation.",
+      "sources": [
+        "https://doi.org/10.1155/2016/8982376",
+        "https://doi.org/10.1016/j.solmat.2019.110202",
+        "https://doi.org/10.1155/2023/3312619",
+        "https://doi.org/10.1002/pip.3831",
+        "https://doi.org/10.1016/j.egypro.2012.07.034",
+        "https://doi.org/10.1063/1.89694",
+        "https://doi.org/10.1002/pip.4670030303",
+        "https://doi.org/10.1016/j.heliyon.2024.e31193",
+        "https://www.beta.pvcdrom.org/pvcdrom/materials/optical-properties-of-silicon.html"
+      ],
+      "spec": "DD-001"
+    },
+    {
+      "id": "ATLAS-005",
+      "kind": "implementation",
+      "paths": [
+        "benchmarks/atlas_report.py"
+      ],
+      "basis": "Original reporting and replay functions for protocol 04.",
+      "sources": [
+        "https://doi.org/10.1016/j.heliyon.2024.e31193",
+        "https://doi.org/10.1038/s41598-023-28506-2",
+        "https://doi.org/10.1016/j.solener.2020.05.041",
+        "https://doi.org/10.1021/acsomega.2c05912",
+        "https://doi.org/10.1039/D2RA06734J",
+        "https://doi.org/10.1155/2013/652695",
+        "https://doi.org/10.1088/1674-4926/33/9/093003",
+        "https://doi.org/10.1155/2013/765938",
+        "https://doi.org/10.1016/j.egypro.2015.07.809",
+        "https://doi.org/10.1155/2013/421076",
+        "https://doi.org/10.1039/D3RA03996J",
+        "https://doi.org/10.1016/j.heliyon.2022.e09800",
+        "https://doi.org/10.1016/j.heliyon.2022.e09120",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6558638/",
+        "https://doi.org/10.1063/1.1736034",
+        "https://doi.org/10.1016/j.solener.2016.02.015",
+        "https://doi.org/10.1002/aenm.202400965"
+      ],
+      "spec": "DD-001"
+    },
+    {
+      "id": "ATLAS-006",
+      "kind": "verification",
+      "paths": [
+        "tests/atlas.py"
+      ],
+      "basis": "Independent PH-001 checks, selection guardrails and crystalline silicon controls.",
+      "sources": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6558638/",
+        "https://doi.org/10.1063/1.1736034",
+        "https://doi.org/10.1016/j.solener.2016.02.015",
+        "https://doi.org/10.1155/2016/8982376",
+        "https://doi.org/10.1016/j.solmat.2019.110202",
+        "https://doi.org/10.1155/2023/3312619",
+        "https://doi.org/10.1002/pip.3831",
+        "https://doi.org/10.1016/j.egypro.2012.07.034",
+        "https://doi.org/10.1063/1.89694",
+        "https://doi.org/10.1002/pip.4670030303",
+        "https://doi.org/10.1016/j.heliyon.2024.e31193",
+        "https://www.beta.pvcdrom.org/pvcdrom/materials/optical-properties-of-silicon.html"
+      ],
+      "spec": "DD-001"
+    },
+    {
+      "id": "ATLAS-008",
+      "kind": "figure",
+      "paths": [
+        "docs/figures/sensitivity.svg"
+      ],
+      "basis": "Original comparison of one-at-a-time movements from own synthetic simulations, no external plots.",
+      "sources": [
+        "https://doi.org/10.1016/j.heliyon.2024.e31193",
+        "https://doi.org/10.1038/s41598-023-28506-2",
+        "https://doi.org/10.1016/j.solener.2020.05.041",
+        "https://doi.org/10.1021/acsomega.2c05912",
+        "https://doi.org/10.1039/D2RA06734J",
+        "https://doi.org/10.1155/2013/652695",
+        "https://doi.org/10.1088/1674-4926/33/9/093003",
+        "https://doi.org/10.1155/2013/765938",
+        "https://doi.org/10.1016/j.egypro.2015.07.809",
+        "https://doi.org/10.1155/2013/421076",
+        "https://doi.org/10.1039/D3RA03996J",
+        "https://doi.org/10.1016/j.heliyon.2022.e09800",
+        "https://doi.org/10.1016/j.heliyon.2022.e09120"
+      ],
+      "spec": "DD-001"
+    },
+    {
+      "id": "SI-002",
+      "kind": "implementation",
+      "paths": [
+        "benchmarks/silicon.py",
+        "benchmarks/si_contacts.py",
+        "benchmarks/si_report.py"
+      ],
+      "basis": "Independent crystalline silicon inputs, diagnostic limits and separate experimental comparisons. See protocol 04 and 04b.",
+      "sources": [
+        "https://doi.org/10.1155/2016/8982376",
+        "https://doi.org/10.1016/j.solmat.2019.110202",
+        "https://doi.org/10.1155/2023/3312619",
+        "https://doi.org/10.1002/pip.3831",
+        "https://doi.org/10.1016/j.egypro.2012.07.034",
+        "https://doi.org/10.1063/1.89694",
+        "https://doi.org/10.1002/pip.4670030303",
+        "https://doi.org/10.1016/j.heliyon.2024.e31193",
+        "https://www.beta.pvcdrom.org/pvcdrom/materials/optical-properties-of-silicon.html"
+      ],
+      "spec": "DD-001"
+    },
+    {
+      "id": "SI-003",
+      "kind": "literature",
+      "paths": [
+        "benchmarks/silicon-results.md"
+      ],
+      "basis": "Generated protocol 04 and 04b simulations and comparisons with cited measured scalar facts. No original study assets.",
+      "sources": [
+        "https://doi.org/10.1155/2016/8982376",
+        "https://doi.org/10.1016/j.solmat.2019.110202",
+        "https://doi.org/10.1155/2023/3312619",
+        "https://doi.org/10.1002/pip.3831",
+        "https://doi.org/10.1016/j.egypro.2012.07.034",
+        "https://doi.org/10.1063/1.89694",
+        "https://doi.org/10.1002/pip.4670030303",
+        "https://doi.org/10.1016/j.heliyon.2024.e31193",
+        "https://www.beta.pvcdrom.org/pvcdrom/materials/optical-properties-of-silicon.html"
+      ],
+      "spec": "DD-001"
+    },
+    {
+      "id": "ATLAS-009",
+      "kind": "literature",
+      "paths": [
+        "benchmarks/atlas-results.md"
+      ],
+      "basis": "Bilingual interpretation of protocols 02–04b, original conservation analysis and reproducibility instructions. No external simulator runs.",
+      "sources": [
+        "https://doi.org/10.1016/j.heliyon.2024.e31193",
+        "https://doi.org/10.1038/s41598-023-28506-2",
+        "https://doi.org/10.1016/j.solener.2020.05.041",
+        "https://doi.org/10.1021/acsomega.2c05912",
+        "https://doi.org/10.1039/D2RA06734J",
+        "https://doi.org/10.1155/2013/652695",
+        "https://doi.org/10.1088/1674-4926/33/9/093003",
+        "https://doi.org/10.1155/2013/765938",
+        "https://doi.org/10.1016/j.egypro.2015.07.809",
+        "https://doi.org/10.1155/2013/421076",
+        "https://doi.org/10.1039/D3RA03996J",
+        "https://doi.org/10.1016/j.heliyon.2022.e09800",
+        "https://doi.org/10.1016/j.heliyon.2022.e09120",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6558638/",
+        "https://doi.org/10.1063/1.1736034",
+        "https://doi.org/10.1016/j.solener.2016.02.015",
+        "https://doi.org/10.1155/2016/8982376",
+        "https://doi.org/10.1016/j.solmat.2019.110202",
+        "https://doi.org/10.1155/2023/3312619",
+        "https://doi.org/10.1002/pip.3831",
+        "https://doi.org/10.1016/j.egypro.2012.07.034",
+        "https://doi.org/10.1063/1.89694",
+        "https://doi.org/10.1002/pip.4670030303",
+        "https://www.beta.pvcdrom.org/pvcdrom/materials/optical-properties-of-silicon.html",
+        "https://doi.org/10.1063/1.4953336",
+        "https://doi.org/10.1002/aenm.202400965"
+      ],
+      "spec": "DD-001"
+    },
+    {
       "id": "EXT-001",
       "kind": "spec",
       "paths": [
@@ -172,6 +571,100 @@
         "https://doi.org/10.1007/s00028-025-01117-2",
         "https://sesame.readthedocs.io/en/latest/physics/intro.html"
       ]
+    },
+    {
+      "id": "EXT-002",
+      "kind": "implementation",
+      "paths": [
+        "src/models.rs",
+        "src/dynamics.rs",
+        "python/solarx/optics.py"
+      ],
+      "basis": "Original opt-in EXT-001 models, time integration and local CSV readers. No external spectra or device data.",
+      "sources": [
+        "https://www.iue.tuwien.ac.at/phd/quay/node57.html",
+        "https://www.iue.tuwien.ac.at/phd/palankovski/node39.html",
+        "https://www.iue.tuwien.ac.at/phd/grasser/node37.html",
+        "https://refubium.fu-berlin.de/bitstream/handle/fub188/37941/Habil_Farrell.pdf",
+        "https://doi.org/10.1103/PhysRev.87.835",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7047709/",
+        "https://www.nlr.gov/grid/solar-resource/spectra-am1.5",
+        "https://doi.org/10.1007/s00028-025-01117-2",
+        "https://sesame.readthedocs.io/en/latest/physics/intro.html"
+      ],
+      "spec": "EXT-001"
+    },
+    {
+      "id": "EXT-003",
+      "kind": "verification",
+      "paths": [
+        "tests/extended.rs",
+        "tests/optics.py"
+      ],
+      "basis": "Independent synthetic physics counterexamples, derivative, conservation and refinement checks. CSV fixtures generated in temporary files.",
+      "sources": [],
+      "spec": "EXT-001"
+    },
+    {
+      "id": "EXT-004",
+      "kind": "synthetic",
+      "paths": [
+        "examples/contacts.yaml",
+        "examples/statistics.yaml",
+        "examples/ion-scan.yaml"
+      ],
+      "basis": "Deterministic variants of the DD-001 junction under 650 nm light. Illustrative coefficients in eV and cm-based units, contact velocities, degenerate emitter and blocking ion ramp per EXT-001. No measured values.",
+      "sources": [],
+      "spec": "EXT-001"
+    },
+    {
+      "id": "EXT-005",
+      "kind": "implementation",
+      "paths": [
+        "benchmarks/finite.py"
+      ],
+      "basis": "Original retrospective contact and numerical sensitivity calculation using the independent protocol 04 device builder. No fitting or external data files.",
+      "sources": [
+        "https://doi.org/10.1155/2016/8982376",
+        "https://doi.org/10.1016/j.solmat.2019.110202",
+        "https://doi.org/10.1155/2023/3312619"
+      ],
+      "spec": "EXT-001"
+    },
+    {
+      "id": "EXT-006",
+      "kind": "governance",
+      "paths": [
+        "docs/physics.md"
+      ],
+      "basis": "Bilingual operating instructions and interpretation of independent EXT-001 checks and protocol 04 reruns. Synthetic examples, no external data files.",
+      "sources": [
+        "https://www.iue.tuwien.ac.at/phd/quay/node57.html",
+        "https://www.iue.tuwien.ac.at/phd/palankovski/node39.html",
+        "https://www.iue.tuwien.ac.at/phd/grasser/node37.html",
+        "https://refubium.fu-berlin.de/bitstream/handle/fub188/37941/Habil_Farrell.pdf",
+        "https://doi.org/10.1103/PhysRev.87.835",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7047709/",
+        "https://www.nlr.gov/grid/solar-resource/spectra-am1.5",
+        "https://doi.org/10.1007/s00028-025-01117-2",
+        "https://sesame.readthedocs.io/en/latest/physics/intro.html"
+      ]
+    },
+    {
+      "id": "EXT-007",
+      "kind": "implementation",
+      "paths": [
+        "benchmarks/model_controls.py"
+      ],
+      "basis": "Original four-way sensitivity and error ledger using independent study builders. Protocol 01 and 04 sources and contributions remain credited in their protocol documents.",
+      "sources": [
+        "https://doi.org/10.1016/j.heliyon.2024.e31193",
+        "https://doi.org/10.1038/s41598-023-28506-2",
+        "https://doi.org/10.1155/2016/8982376",
+        "https://doi.org/10.1016/j.solmat.2019.110202",
+        "https://doi.org/10.1155/2023/3312619"
+      ],
+      "spec": "EXT-001"
     }
   ]
 }
